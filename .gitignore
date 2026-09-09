@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Julia
+*.ji
+Manifest.toml
+
+# Büyük / gereksiz dosyalar
+pdfs/
+sonuclar/
+literature/raw/
+data/raw/
+*.xlsx
+*.png
+*.jpg
+
+# Gizli
+.env
+.claude/
+
+# OS
+.DS_Store

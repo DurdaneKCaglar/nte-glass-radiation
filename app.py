@@ -1,0 +1,291 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+import plotly.graph_objects as go
+
+st.set_page_config(
+    page_title="NTE Cam Radyasyon Zırhlaması",
+    page_icon="🛡️",
+    layout="wide"
+)
+
+@st.cache_data
+def load_data():
+    return pd.read_csv("data/processed/phyx_all_series.csv")
+
+df = load_data()
+
+OXIDES = ["La2O3", "Eu2O3", "Gd2O3", "Tb2O3", "Dy2O3", "Tm2O3", "Yb2O3", "Lu2O3", "Y2O3"]
+Z_MAP  = {"La2O3": 57, "Eu2O3": 63, "Gd2O3": 64, "Tb2O3": 65,
+           "Dy2O3": 66, "Tm2O3": 69, "Yb2O3": 70, "Lu2O3": 71, "Y2O3": 39}
+OXIDE_LABELS = {
+    "La2O3": "La₂O₃ (Z=57)", "Eu2O3": "Eu₂O₃ (Z=63)", "Gd2O3": "Gd₂O₃ (Z=64)",
+    "Tb2O3": "Tb₂O₃ (Z=65)", "Dy2O3": "Dy₂O₃ (Z=66)", "Tm2O3": "Tm₂O₃ (Z=69)",
+    "Yb2O3": "Yb₂O₃ (Z=70)", "Lu2O3": "Lu₂O₃ (Z=71)", "Y2O3":  "Y₂O₃ (Z=39)"
+}
+COLORS = {
+    "La2O3": "#1f77b4", "Eu2O3": "#aec7e8", "Gd2O3": "#ff7f0e",
+    "Tb2O3": "#ffbb78", "Dy2O3": "#98df8a", "Tm2O3": "#17becf",
+    "Yb2O3": "#2ca02c", "Lu2O3": "#9467bd", "Y2O3":  "#d62728"
+}
+KEY_E = {"Na-22": 0.511, "Cs-137": 0.662, "Co-60 (1.17)": 1.173, "Co-60 (1.33)": 1.333}
+CONCS = [1, 3, 5, 10, 15, 20]
+
+st.title("🛡️ NTE Oksit Katkılı Sodyum Borat Cam — Radyasyon Zırhlaması")
+st.markdown("**50B₂O₃ – (50-x)Na₂O – xRE₂O₃** | RE = La, Eu, Gd, Tb, Dy, Tm, Yb, Lu, Y")
+st.divider()
+
+# ── Sidebar ───────────────────────────────────────────────────────────────────
+with st.sidebar:
+    st.header("Parametreler")
+    selected_oxide = st.selectbox("Oksit seç", OXIDES,
+                                   format_func=lambda o: OXIDE_LABELS[o], index=6)
+    selected_x = st.select_slider("Konsantrasyon x (mol%)", options=CONCS, value=20)
+    st.divider()
+    selected_isotope = st.selectbox("Kaynak izotopu", list(KEY_E.keys()), index=1)
+    E_compare = KEY_E[selected_isotope]
+    st.divider()
+    compare_oxides = st.multiselect("Karşılaştırma — oksitler", OXIDES, default=OXIDES,
+                                     format_func=lambda o: OXIDE_LABELS[o])
+
+sample  = df[(df["re_oxide"] == selected_oxide) & (df["conc_mol_pct"] == selected_x)]
+density = sample["density_gcm3"].iloc[0]
+
+def get_val(col, E):
+    row = sample[abs(sample["E_MeV"] - E) < 0.005]
+    return row[col].values[0] if len(row) else None
+
+def get_for(oxide, x, col, E):
+    row = df[(df["re_oxide"]==oxide) & (df["conc_mol_pct"]==x) & (abs(df["E_MeV"]-E)<0.005)]
+    return row[col].values[0] if len(row) else None
+
+# ── 1. Metrik kartlar ─────────────────────────────────────────────────────────
+st.subheader(f"{OXIDE_LABELS[selected_oxide]}  |  x = {selected_x} mol%  |  ρ = {density:.4f} g/cm³")
+
+iso_cards = [("Na-22", 0.511), ("Cs-137", 0.662), ("Co-60", 1.173), ("Co-60", 1.333)]
+lbl_cards = ["Na-22 (0.511 MeV)", "Cs-137 (0.662 MeV)", "Co-60 (1.173 MeV)", "Co-60 (1.333 MeV)"]
+cols = st.columns(4)
+for col, (iso, E), lbl in zip(cols, iso_cards, lbl_cards):
+    hvl = get_val("HVL_cm", E)
+    mac = get_val("MAC_cm2g", E)
+    lac = get_val("LAC_cm1", E)
+    mfp = get_val("MFP_cm", E)
+    with col:
+        st.metric(f"HVL — {lbl}", f"{hvl:.4f} cm" if hvl else "—")
+        st.caption(f"MAC = {mac:.5f} cm²/g" if mac else "")
+        st.caption(f"LAC = {lac:.5f} cm⁻¹" if lac else "")
+        st.caption(f"MFP = {mfp:.4f} cm" if mfp else "")
+
+st.divider()
+
+# ── 2. HVL vs Enerji  +  HVL vs Konsantrasyon ────────────────────────────────
+c1, c2 = st.columns(2)
+
+with c1:
+    st.subheader("HVL vs Enerji — seçili numune")
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=sample["E_MeV"], y=sample["HVL_cm"],
+        mode="lines+markers", name=f"{selected_oxide} x={selected_x}%",
+        line=dict(color=COLORS[selected_oxide], width=2), marker=dict(size=5)))
+    for iso, E in KEY_E.items():
+        hvl = get_val("HVL_cm", E)
+        if hvl:
+            fig.add_vline(x=E, line_dash="dot", line_color="gray", opacity=0.5)
+            fig.add_annotation(x=E, y=hvl, text=iso, showarrow=True,
+                               arrowhead=2, ax=35, ay=-30, font=dict(size=10))
+    fig.update_layout(xaxis_title="Enerji (MeV)", yaxis_title="HVL (cm)",
+                      xaxis_type="log", height=380, margin=dict(t=20, b=40))
+    st.plotly_chart(fig, use_container_width=True)
+
+with c2:
+    st.subheader(f"HVL vs Konsantrasyon — {selected_isotope}")
+    fig = go.Figure()
+    for oxide in compare_oxides:
+        xs, ys = [], []
+        for x in CONCS:
+            v = get_for(oxide, x, "HVL_cm", E_compare)
+            if v: xs.append(x); ys.append(v)
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines+markers",
+            name=OXIDE_LABELS[oxide], line=dict(color=COLORS[oxide], width=2),
+            marker=dict(size=7)))
+    fig.update_layout(xaxis_title="x (mol%)", yaxis_title="HVL (cm)",
+                      height=380, margin=dict(t=20, b=60),
+                      legend=dict(orientation="h", yanchor="top", y=-0.25, font=dict(size=10)))
+    st.plotly_chart(fig, use_container_width=True)
+
+st.divider()
+
+# ── 3. x=20 Sıralama çubuğu  +  Z vs HVL saçılım ────────────────────────────
+c3, c4 = st.columns(2)
+
+with c3:
+    st.subheader(f"HVL Sıralaması — x=20 mol%, {selected_isotope}")
+    bar_data = []
+    for oxide in OXIDES:
+        v = get_for(oxide, 20, "HVL_cm", E_compare)
+        if v: bar_data.append((oxide, v))
+    bar_data.sort(key=lambda t: t[1])
+    fig = go.Figure(go.Bar(
+        x=[OXIDE_LABELS[o] for o, _ in bar_data],
+        y=[v for _, v in bar_data],
+        marker_color=[COLORS[o] for o, _ in bar_data],
+        text=[f"{v:.3f}" for _, v in bar_data],
+        textposition="outside"
+    ))
+    fig.update_layout(yaxis_title="HVL (cm)", height=380,
+                      margin=dict(t=20, b=80), xaxis_tickangle=-30)
+    st.plotly_chart(fig, use_container_width=True)
+
+with c4:
+    st.subheader(f"HVL vs Atomik Numara (Z) — x=20 mol%, {selected_isotope}")
+    z_vals, hvl_vals, labels, colors = [], [], [], []
+    for oxide in OXIDES:
+        v = get_for(oxide, 20, "HVL_cm", E_compare)
+        if v:
+            z_vals.append(Z_MAP[oxide])
+            hvl_vals.append(v)
+            labels.append(OXIDE_LABELS[oxide])
+            colors.append(COLORS[oxide])
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=z_vals, y=hvl_vals, mode="lines+markers",
+        line=dict(color="gray", width=1, dash="dot"),
+        marker=dict(size=12, color=colors, line=dict(width=1, color="black")),
+        text=labels, textposition="top center", hovertemplate="%{text}<br>Z=%{x}<br>HVL=%{y:.4f} cm<extra></extra>"))
+    fig.update_layout(xaxis_title="Atomik Numara Z", yaxis_title="HVL (cm)",
+                      height=380, margin=dict(t=20, b=40))
+    st.plotly_chart(fig, use_container_width=True)
+
+st.divider()
+
+# ── 4. MAC karşılaştırması  +  LAC karşılaştırması ───────────────────────────
+c5, c6 = st.columns(2)
+
+with c5:
+    st.subheader(f"MAC vs Konsantrasyon — {selected_isotope}")
+    fig = go.Figure()
+    for oxide in compare_oxides:
+        xs, ys = [], []
+        for x in CONCS:
+            v = get_for(oxide, x, "MAC_cm2g", E_compare)
+            if v: xs.append(x); ys.append(v)
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines+markers",
+            name=OXIDE_LABELS[oxide], line=dict(color=COLORS[oxide], width=2),
+            marker=dict(size=7)))
+    fig.update_layout(xaxis_title="x (mol%)", yaxis_title="MAC (cm²/g)",
+                      height=350, margin=dict(t=20, b=60),
+                      legend=dict(orientation="h", yanchor="top", y=-0.25, font=dict(size=10)))
+    st.plotly_chart(fig, use_container_width=True)
+
+with c6:
+    st.subheader(f"MFP vs Konsantrasyon — {selected_isotope}")
+    fig = go.Figure()
+    for oxide in compare_oxides:
+        xs, ys = [], []
+        for x in CONCS:
+            v = get_for(oxide, x, "MFP_cm", E_compare)
+            if v: xs.append(x); ys.append(v)
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines+markers",
+            name=OXIDE_LABELS[oxide], line=dict(color=COLORS[oxide], width=2),
+            marker=dict(size=7)))
+    fig.update_layout(xaxis_title="x (mol%)", yaxis_title="MFP (cm)",
+                      height=350, margin=dict(t=20, b=60),
+                      legend=dict(orientation="h", yanchor="top", y=-0.25, font=dict(size=10)))
+    st.plotly_chart(fig, use_container_width=True)
+
+st.divider()
+
+# ── 5. Tüm parametreler tablosu  +  x=20 karşılaştırma tablosu ──────────────
+c7, c8 = st.columns(2)
+
+with c7:
+    st.subheader("Tüm parametreler — seçili numune")
+    disp = sample[["E_MeV","MAC_cm2g","LAC_cm1","HVL_cm","TVL_cm","MFP_cm"]].copy()
+    disp.columns = ["E (MeV)","MAC (cm²/g)","LAC (cm⁻¹)","HVL (cm)","TVL (cm)","MFP (cm)"]
+    st.dataframe(disp.style.format("{:.5f}"), height=420, use_container_width=True)
+
+with c8:
+    st.subheader(f"x=20 mol% karşılaştırması — {selected_isotope}")
+    rows = []
+    for oxide in OXIDES:
+        sub = df[(df["re_oxide"]==oxide) & (df["conc_mol_pct"]==20)]
+        row = sub[abs(sub["E_MeV"]-E_compare)<0.005]
+        if len(row):
+            r = row.iloc[0]
+            rows.append({"Oksit": OXIDE_LABELS[oxide],
+                         "Z": Z_MAP[oxide],
+                         "ρ (g/cm³)": f"{r['density_gcm3']:.4f}",
+                         "MAC": f"{r['MAC_cm2g']:.5f}",
+                         "LAC": f"{r['LAC_cm1']:.5f}",
+                         "HVL (cm)": f"{r['HVL_cm']:.4f}",
+                         "MFP (cm)": f"{r['MFP_cm']:.4f}"})
+    cdf = pd.DataFrame(rows)
+    hvl_list = [float(r["HVL (cm)"]) for r in rows]
+    best_idx = hvl_list.index(min(hvl_list))
+    def hl(row):
+        return ["background-color:#d4edda;font-weight:bold" if row.name==best_idx else "" for _ in row]
+    st.dataframe(cdf.style.apply(hl, axis=1), use_container_width=True, height=350)
+    best = rows[best_idx]
+    st.success(f"**{best['Oksit']}** → HVL = **{best['HVL (cm)']} cm**")
+
+st.divider()
+
+# ── 6. Pareto Cephesi ─────────────────────────────────────────────────────────
+st.subheader("Pareto Cephesi — MOFA & MOPSO (f₁=HVL ↓, f₂=Yoğunluk ↓)")
+try:
+    pareto = pd.read_csv("results/pareto_fronts.csv")
+    pc1, pc2 = st.columns([3, 1])
+    with pc1:
+        palg = st.radio("Algoritma", ["MOFA", "MOPSO", "İkisi"], horizontal=True)
+        pox  = st.multiselect("Oksitler (Pareto)", OXIDES, default=OXIDES,
+                               format_func=lambda o: OXIDE_LABELS[o], key="pox")
+    fig_p = go.Figure()
+    alg_filter = ["MOFA","MOPSO"] if palg=="İkisi" else [palg]
+    for alg in alg_filter:
+        for oxide in pox:
+            sub = pareto[(pareto["algorithm"]==alg)&(pareto["oxide"]==oxide)]
+            if sub.empty: continue
+            sub = sub.sort_values("HVL_cm")
+            fig_p.add_trace(go.Scatter(
+                x=sub["HVL_cm"], y=sub["density_gcm3"], mode="lines+markers",
+                name=f"{OXIDE_LABELS[oxide]} ({alg})",
+                line=dict(color=COLORS[oxide], width=2, dash="solid" if alg=="MOFA" else "dash"),
+                marker=dict(symbol="circle" if alg=="MOFA" else "diamond", size=6),
+                customdata=sub["x_mol_pct"].values,
+                hovertemplate=f"<b>{OXIDE_LABELS[oxide]} ({alg})</b><br>x=%{{customdata:.1f}} mol%<br>HVL=%{{x:.4f}} cm<br>ρ=%{{y:.4f}} g/cm³<extra></extra>"
+            ))
+    fig_p.update_layout(
+        xaxis_title="HVL (cm) ↓", yaxis_title="Yoğunluk ρ (g/cm³) ↓",
+        height=500, hovermode="closest",
+        legend=dict(orientation="h", yanchor="top", y=-0.18, font=dict(size=10)),
+        margin=dict(t=20, b=100))
+    fig_p.add_annotation(text="Sol-alt köşe = her iki amaç için en iyi",
+        xref="paper", yref="paper", x=0.01, y=0.03,
+        showarrow=False, font=dict(size=10, color="gray"))
+    st.plotly_chart(fig_p, use_container_width=True)
+
+    with pc2:
+        if palg == "İkisi":
+            st.markdown("**Min HVL — MOFA vs MOPSO**")
+            for oxide in OXIDES:
+                sub_m = pareto[(pareto["algorithm"]=="MOFA") &(pareto["oxide"]==oxide)]
+                sub_p = pareto[(pareto["algorithm"]=="MOPSO")&(pareto["oxide"]==oxide)]
+                if sub_m.empty and sub_p.empty: continue
+                st.markdown(f"**{oxide}** (Z={Z_MAP[oxide]})")
+                col_m, col_p = st.columns(2)
+                if not sub_m.empty:
+                    bm = sub_m.loc[sub_m["HVL_cm"].idxmin()]
+                    col_m.caption(f"MOFA\n{bm['HVL_cm']:.4f} cm\nx={bm['x_mol_pct']:.1f}%")
+                if not sub_p.empty:
+                    bp = sub_p.loc[sub_p["HVL_cm"].idxmin()]
+                    col_p.caption(f"MOPSO\n{bp['HVL_cm']:.4f} cm\nx={bp['x_mol_pct']:.1f}%")
+        else:
+            st.markdown(f"**Min HVL ({palg})**")
+            for oxide in OXIDES:
+                sub = pareto[(pareto["algorithm"]==palg)&(pareto["oxide"]==oxide)]
+                if sub.empty: continue
+                b = sub.loc[sub["HVL_cm"].idxmin()]
+                st.markdown(f"**{oxide}** (Z={Z_MAP[oxide]})")
+                st.caption(f"{b['HVL_cm']:.4f} cm @ x={b['x_mol_pct']:.1f}%")
+
+except FileNotFoundError:
+    st.warning("results/pareto_fronts.csv bulunamadı.")
