@@ -289,3 +289,48 @@ try:
 
 except FileNotFoundError:
     st.warning("results/pareto_fronts.csv bulunamadı.")
+
+# ── Proje Özeti ───────────────────────────────────────────────────────────────
+st.divider()
+st.subheader("Proje Özeti")
+
+with st.expander("Araştırma Sorusu & Yöntem", expanded=True):
+    st.markdown("""
+**50B₂O₃–(50-x)Na₂O matrisine hangi NTE oksiti, yüzde kaç oranda katarsak en yüksek radyasyon zayıflatma performansını elde ederiz?**
+
+Cam sistemi: sodyum borat matrisine La₂O₃, Eu₂O₃, Gd₂O₃, Tb₂O₃, Dy₂O₃, Tm₂O₃, Yb₂O₃, Lu₂O₃ ve Y₂O₃ ayrı ayrı katıldı.
+Konsantrasyon aralığı: x = 1–20 mol%. Enerji aralığı: 0.001–3.0 MeV (33 nokta).
+
+**Hesaplanan parametreler:**
+- MAC (kütlesel zayıflatma katsayısı) — NIST XCOM karışım kuralı
+- LAC = MAC × ρ
+- HVL = ln(2) / LAC
+- MFP = 1 / LAC
+- TVL = ln(10) / LAC
+
+**Yoğunluk modeli:** ρ(x) = M_ort(x) / Vm(x),  Vm(x) = 27.179 + x·ΔVm
+""")
+
+with st.expander("Optimizasyon"):
+    st.markdown("""
+**Tek amaçlı (FA & PSO):** Ağırlıklı HVL minimizasyonu — Na-22, Cs-137, Co-60 eşit ağırlıklı.
+Sonuç: 9 oksitin tamamında x = 20 mol%'te yakınsadı.
+
+**Çok amaçlı (MOFA & MOPSO):** İki hedef — f₁ = HVL ↓ (iyi zırhlama), f₂ = yoğunluk ↓ (hafif cam).
+Her oksit için 50 Pareto-optimal nokta bulundu. MOFA ve MOPSO aynı Pareto cephesine yakınsadı.
+""")
+
+with st.expander("Genel Sonuç"):
+    st.markdown("""
+**Performans sıralaması (Z'ye göre, yüksekten düşüğe):**
+Lu₂O₃ (Z=71) > Yb₂O₃ (Z=70) > Tm₂O₃ (Z=69) > Dy₂O₃ (Z=66) > Tb₂O₃ (Z=65) > Gd₂O₃ (Z=64) > Eu₂O₃ (Z=63) > La₂O₃ (Z=57) >> Y₂O₃ (Z=39)
+
+**Cs-137 (0.662 MeV), x = 20 mol%:**
+- En iyi: Lu₂O₃ → HVL ≈ 2.59 cm
+- En kötü: Y₂O₃ → HVL ≈ 3.63 cm (%52 daha kalın cam gerektirir)
+
+**Y₂O₃ notu:** NTE oksit grubunda yer alıyor ancak düşük atomik numarası (Z=39) nedeniyle zırhlama performansı diğerlerinin belirgin altında kalıyor.
+Bu sistemde Y₂O₃ parametreleri literatürde ilk defa bu çalışmada hesaplandı (elshabaan2025 kaynağında mevcut değildi).
+
+**Literatür:** 22 makale tarandı. En kritik kaynak: elshabaan2025 — 50B₂O₃–50Na₂O matrisinde ölçülmüş yoğunluk değerleri, modelimizin kalibrasyon noktası oldu.
+""")
