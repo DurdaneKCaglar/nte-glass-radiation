@@ -330,7 +330,9 @@ Lu₂O₃ (Z=71) > Yb₂O₃ (Z=70) > Tm₂O₃ (Z=69) > Dy₂O₃ (Z=66) > Tb�
 - En kötü: Y₂O₃ → HVL ≈ 3.63 cm (%52 daha kalın cam gerektirir)
 
 **Y₂O₃ notu:** NTE oksit grubunda yer alıyor ancak düşük atomik numarası (Z=39) nedeniyle zırhlama performansı diğerlerinin belirgin altında kalıyor.
-Bu sistemde Y₂O₃ parametreleri literatürde ilk defa bu çalışmada hesaplandı (elshabaan2025 kaynağında mevcut değildi).
+
+**Literatürde ilk:** elshabaan2025 bu sistemde yalnızca La, Nd, Gd, Ho, Er, Yb oksitlerini ölçmüştür (x=1 mol%).
+**Eu₂O₃, Tb₂O₃, Dy₂O₃, Tm₂O₃, Lu₂O₃ ve Y₂O₃** için 50B₂O₃–50Na₂O matrisindeki parametreler literatürde ilk defa bu çalışmada hesaplandı.
 
 **Literatür:** 22 makale tarandı. En kritik kaynak: elshabaan2025 — 50B₂O₃–50Na₂O matrisinde ölçülmüş yoğunluk değerleri, modelimizin kalibrasyon noktası oldu.
 """)
