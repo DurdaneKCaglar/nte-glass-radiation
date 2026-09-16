@@ -290,6 +290,53 @@ try:
 except FileNotFoundError:
     st.warning("results/pareto_fronts.csv bulunamadı.")
 
+# ── Nötron Zırhlama ───────────────────────────────────────────────────────────
+st.divider()
+st.subheader("Nötron Zırhlama — Termik Nötron (ENDF/B-VIII.0)")
+st.caption("Σ_a (makroskopik soğurma tesir kesiti), HVL_n ve MFP_n. "
+           "Veri kaynağı: ENDF/B-VIII.0 termik nötron tesir kesitleri.")
+
+try:
+    neutron = pd.read_csv("data/processed/neutron_data.csv")
+
+    nc1, nc2 = st.columns([2, 1])
+
+    with nc1:
+        n_oxide_sel = st.multiselect(
+            "Oksitler (Nötron)", OXIDES, default=OXIDES,
+            format_func=lambda o: OXIDE_LABELS[o], key="n_ox"
+        )
+        fig_n = go.Figure()
+        for ox in n_oxide_sel:
+            sub = neutron[neutron["oxide"] == ox].sort_values("x_mol_pct")
+            fig_n.add_trace(go.Scatter(
+                x=sub["x_mol_pct"], y=sub["HVL_n_cm"],
+                name=OXIDE_LABELS[ox], mode="lines+markers",
+                line=dict(color=COLORS[ox], width=2)
+            ))
+        fig_n.update_layout(
+            xaxis_title="x (mol%)", yaxis_title="HVL_n (cm)",
+            title="Termik Nötron HVL — Konsantrasyon",
+            height=420, legend=dict(font=dict(size=11))
+        )
+        st.plotly_chart(fig_n, use_container_width=True)
+
+    with nc2:
+        st.markdown("**x = 20 mol% Karşılaştırma**")
+        n20 = neutron[neutron["x_mol_pct"] == 20.0].copy()
+        n20 = n20.sort_values("HVL_n_cm")
+        n20["Oksit"] = n20["oxide"].map(OXIDE_LABELS)
+        n20["Σ_a (cm⁻¹)"] = n20["Sigma_a_cm"].map(lambda v: f"{v:.2f}")
+        n20["HVL_n (cm)"] = n20["HVL_n_cm"].map(lambda v: f"{v:.5f}")
+        n20["MFP_n (cm)"] = n20["MFP_n_cm"].map(lambda v: f"{v:.5f}")
+        st.dataframe(n20[["Oksit","Σ_a (cm⁻¹)","HVL_n (cm)","MFP_n (cm)"]].reset_index(drop=True),
+                     use_container_width=True, hide_index=True)
+        st.info("**Gd₂O₃** termik nötron zırhlamada tüm oksitleri ezici üstünlükle geçiyor "
+                "(σ_a ≈ 49 700 barn). Gamma zırhlamada ortalarda olan Gd, nötron için birinci seçim.")
+
+except FileNotFoundError:
+    st.warning("data/processed/neutron_data.csv bulunamadı.")
+
 # ── Proje Özeti ───────────────────────────────────────────────────────────────
 st.divider()
 st.subheader("Proje Özeti")
