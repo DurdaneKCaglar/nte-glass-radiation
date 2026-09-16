@@ -369,14 +369,21 @@ Her oksit için 50 Pareto-optimal nokta bulundu. MOFA ve MOPSO aynı Pareto ceph
 
 with st.expander("Genel Sonuç"):
     st.markdown("""
-**Performans sıralaması (Z'ye göre, yüksekten düşüğe):**
+**Gamma zırhlama sıralaması (x = 20 mol%, Cs-137):**
 Lu₂O₃ (Z=71) > Yb₂O₃ (Z=70) > Tm₂O₃ (Z=69) > Dy₂O₃ (Z=66) > Tb₂O₃ (Z=65) > Gd₂O₃ (Z=64) > Eu₂O₃ (Z=63) > La₂O₃ (Z=57) >> Y₂O₃ (Z=39)
 
 **Cs-137 (0.662 MeV), x = 20 mol%:**
-- En iyi: Lu₂O₃ → HVL ≈ 2.59 cm
-- En kötü: Y₂O₃ → HVL ≈ 3.63 cm (%52 daha kalın cam gerektirir)
+- En iyi: Lu₂O₃ → HVL ≈ 2.37 cm
+- En kötü: Y₂O₃ → HVL ≈ 3.63 cm (%53 daha kalın cam gerektirir)
 
-**Y₂O₃ notu:** NTE oksit grubunda yer alıyor ancak düşük atomik numarası (Z=39) nedeniyle zırhlama performansı diğerlerinin belirgin altında kalıyor.
+**Termik nötron zırhlama sıralaması (x = 20 mol%, ENDF/B-VIII.0):**
+Gd₂O₃ ≫ Eu₂O₃ > Dy₂O₃ > diğerleri
+
+- Gd₂O₃: Σ_a = 323.82 cm⁻¹, HVL_n = 0.0021 cm (σ_a ≈ 49 700 barn)
+- Gd₂O₃ gamma zırhlamada 6. sıradayken nötron zırhlamada açık ara birinci.
+- Hem gamma hem nötron zırhlaması gereken uygulamalar için güçlü aday.
+
+**Y₂O₃ notu:** Düşük atomik numarası (Z=39) nedeniyle hem gamma hem nötron zırhlama performansı diğerlerinin belirgin altında.
 
 **Literatürde ilk:** elshabaan2025 bu sistemde yalnızca La, Nd, Gd, Ho, Er, Yb oksitlerini ölçmüştür (x=1 mol%).
 **Eu₂O₃, Tb₂O₃, Dy₂O₃, Tm₂O₃, Lu₂O₃ ve Y₂O₃** için 50B₂O₃–50Na₂O matrisindeki parametreler literatürde ilk defa bu çalışmada hesaplandı.
