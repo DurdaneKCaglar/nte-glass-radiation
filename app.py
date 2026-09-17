@@ -337,6 +337,91 @@ try:
 except FileNotFoundError:
     st.warning("data/processed/neutron_data.csv bulunamadı.")
 
+# ── GEANT4 Monte Carlo Doğrulaması ───────────────────────────────────────────
+st.divider()
+st.subheader("GEANT4 v11.3.2 Monte Carlo Doğrulaması")
+st.caption("Fizik listesi: FTFP_BERT_HP | Nötron: G4NDL4.7.1 | Bileşim: x = 20 mol%")
+
+g4_tab1, g4_tab2 = st.tabs(["🔆 Gamma (Cs-137)", "⚛️ Termal Nötron HP"])
+
+with g4_tab1:
+    st.markdown("**Cs-137 (0.662 MeV) — 25 cm derinlikte μ_eff, HVL, MFP**")
+    gamma_data = {
+        "Cam": [
+            "Gd₂O₃ (x=20%)", "Gd₂O₃ (x=20%)", "Gd₂O₃ (x=20%)",
+            "Lu₂O₃ (x=20%)", "Lu₂O₃ (x=20%)", "Lu₂O₃ (x=20%)",
+        ],
+        "Yöntem": [
+            "Julia / Phy-X (dar ışın)",
+            "GEANT4 1M foton",
+            "GEANT4 10M foton",
+            "Julia / Phy-X (dar ışın)",
+            "GEANT4 1M foton",
+            "GEANT4 10M foton",
+        ],
+        "μ (cm⁻¹)": [0.2645, 0.2181, 0.2192, 0.2921, 0.2483, 0.2482],
+        "HVL (cm)": [2.621,  3.178,  3.162,  2.372,  2.792,  2.793],
+        "MFP (cm)": [3.781,  4.585,  4.562,  3.424,  4.028,  4.029],
+        "Fark (HVL)": ["—", "+21.2%", "+20.6%", "—", "+17.7%", "+17.8%"],
+    }
+    gdf = pd.DataFrame(gamma_data)
+
+    def highlight_geant4(row):
+        color = ""
+        if "10M" in row["Yöntem"]:
+            color = "background-color: #e8f4fd"
+        return [color] * len(row)
+
+    st.dataframe(
+        gdf.style.apply(highlight_geant4, axis=1),
+        use_container_width=True, hide_index=True
+    )
+    st.info("**Buildup etkisi:** GEANT4 Gd'de +20.6%, Lu'da +17.8% daha büyük HVL "
+            "gösteriyor. Saçılan fotonlar dar ışın Beer-Lambert'te ihmal edildiğinden "
+            "GEANT4 daha gerçekçidir. **Lu₂O₃ > Gd₂O₃** sıralaması her iki yöntemde de korunuyor.")
+
+with g4_tab2:
+    st.markdown("**Termal nötron (0.0253 eV, 293 K) — FTFP_BERT_HP + G4NDL4.7.1**")
+    st.markdown("Dedektör: R=5 cm, d=0.5 cm, 50 dilim (Δd=0.01 cm/dilim)")
+    neutron_hp_data = {
+        "Cam": [
+            "Gd₂O₃ (x=20%)", "Gd₂O₃ (x=20%)", "Gd₂O₃ (x=20%)",
+            "Lu₂O₃ (x=20%)", "Lu₂O₃ (x=20%)", "Lu₂O₃ (x=20%)",
+        ],
+        "Yöntem": [
+            "Julia / ENDF-B-VIII.0",
+            "GEANT4 HP 1M nötron",
+            "GEANT4 HP 10M nötron",
+            "Julia / ENDF-B-VIII.0",
+            "GEANT4 HP 1M nötron",
+            "GEANT4 HP 10M nötron",
+        ],
+        "μ_eff / Σ_a (cm⁻¹)": [323.82, 320.5, 320.4, 12.44, 12.65, 12.60],
+        "HVL_n (cm)":          [0.00214, 0.00216, 0.00216, 0.05571, 0.05477, 0.05503],
+        "MFP_n (cm)":          [0.00309, 0.00312, 0.00312, 0.08038, 0.07902, 0.07939],
+        "Fark (μ_eff)":        ["—", "−1.0%", "−1.1%", "—", "+1.7%", "+1.3%"],
+    }
+    ndf = pd.DataFrame(neutron_hp_data)
+
+    def highlight_hp(row):
+        color = ""
+        if "10M" in row["Yöntem"]:
+            color = "background-color: #edf7ed"
+        return [color] * len(row)
+
+    st.dataframe(
+        ndf.style.apply(highlight_hp, axis=1),
+        use_container_width=True, hide_index=True
+    )
+    col_a, col_b = st.columns(2)
+    col_a.metric("Gd₂O₃ — GEANT4 HP uyumu", "< 1.1%",
+                 delta="323.8 → 320.4 cm⁻¹", delta_color="off")
+    col_b.metric("Lu₂O₃ — GEANT4 HP uyumu", "< 1.7%",
+                 delta="12.44 → 12.60 cm⁻¹", delta_color="off")
+    st.success("GEANT4 v11.3.2 + FTFP_BERT_HP, Julia/ENDF-B-VIII.0 ile **< 2% uyum** "
+               "sağlıyor. Önceki FTFP_BERT (Bertini) sonuçları (Gd: 3.3 cm⁻¹) "
+               "termal nötron için geçersizdi; HP tablolar doğru fiziksel sonucu veriyor.")
+
 # ── Proje Özeti ───────────────────────────────────────────────────────────────
 st.divider()
 st.subheader("Proje Özeti")
@@ -387,6 +472,11 @@ Gd₂O₃ ≫ Eu₂O₃ > Dy₂O₃ > diğerleri
 
 **Literatürde ilk:** elshabaan2025 bu sistemde yalnızca La, Nd, Gd, Ho, Er, Yb oksitlerini ölçmüştür (x=1 mol%).
 **Eu₂O₃, Tb₂O₃, Dy₂O₃, Tm₂O₃, Lu₂O₃ ve Y₂O₃** için 50B₂O₃–50Na₂O matrisindeki parametreler literatürde ilk defa bu çalışmada hesaplandı.
+
+**GEANT4 v11.3.2 Monte Carlo Doğrulaması (x = 20 mol%):**
+- Gamma (Cs-137): GEANT4 HVL, Julia/Phy-X'ten %17–21 büyük → buildup etkisi. Lu₂O₃ > Gd₂O₃ sıralaması korunuyor.
+- Nötron HP: GEANT4 FTFP_BERT_HP, Julia/ENDF ile < 2% uyum → Gd 320.4 cm⁻¹ (Julia 323.8), Lu 12.60 cm⁻¹ (Julia 12.44).
+- 1M ve 10M sonuçları özdeş (fark < 0.5%); 1M istatistiksel olarak yeterli.
 
 **Literatür:** 22 makale tarandı. En kritik kaynak: elshabaan2025 — 50B₂O₃–50Na₂O matrisinde ölçülmüş yoğunluk değerleri, modelimizin kalibrasyon noktası oldu.
 """)
