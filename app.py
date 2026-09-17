@@ -369,7 +369,7 @@ with g4_tab1:
     def highlight_geant4(row):
         color = ""
         if "10M" in row["Yöntem"]:
-            color = "background-color: #e8f4fd"
+            color = "background-color: #ffe082; color: #000000"
         return [color] * len(row)
 
     st.dataframe(
@@ -406,7 +406,7 @@ with g4_tab2:
     def highlight_hp(row):
         color = ""
         if "10M" in row["Yöntem"]:
-            color = "background-color: #edf7ed"
+            color = "background-color: #ffe082; color: #000000"
         return [color] * len(row)
 
     st.dataframe(
