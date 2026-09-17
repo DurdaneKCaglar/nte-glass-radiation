@@ -422,6 +422,71 @@ with g4_tab2:
                "sağlıyor. Önceki FTFP_BERT (Bertini) sonuçları (Gd: 3.3 cm⁻¹) "
                "termal nötron için geçersizdi; HP tablolar doğru fiziksel sonucu veriyor.")
 
+# ── Literatür Karşılaştırması ─────────────────────────────────────────────────
+st.divider()
+st.subheader("Literatürle Karşılaştırma — Kurşunsuz Cam Sistemleri")
+st.caption("Cs-137 (0.662 MeV) enerjisindeki HVL değerleri üzerinden karşılaştırma")
+
+lit_data = {
+    "Çalışma": [
+        "Bu çalışma", "Bu çalışma",
+        "Lakshminarayana 2022", "Almousa 2024",
+        "Ilik 2022", "Zenhom 2023", "Almuqrin 2026",
+    ],
+    "Cam sistemi": [
+        "B₂O₃–Na₂O", "B₂O₃–Na₂O",
+        "Li–Na–B₂O₃", "SiO₂–Na–B₂O₃+CeF₃",
+        "ZnO–B₂O₃", "BaO–Na–B₂O₃", "BaO–TiO₂–ZnO–B₂O₃",
+    ],
+    "En iyi bileşim": [
+        "Lu₂O₃, x=20 mol%", "Gd₂O₃, x=20 mol%",
+        "Gd₂O₃+Sm₂O₃", "Gd₂O₃, x=10 mol%",
+        "Yb₂O₃, x=1 mol%", "La₂O₃, x=4 mol%", "La₂O₃+Nd₂O₃, x=2 mol%",
+    ],
+    "ρ (g/cm³)": [3.45, 3.28, 3.22, 2.97, 3.79, 2.88, 4.04],
+    "HVL @ Cs-137 (cm)": [2.37, 2.62, 2.72, 2.84, "—*", 2.97, "—*"],
+    "Kaynak": [
+        "Julia/Phy-X", "Julia/Phy-X",
+        "Phy-X+MCNPX", "MCNP",
+        "XCOM", "Deneysel", "Phy-X",
+    ],
+}
+ldf = pd.DataFrame(lit_data)
+
+def highlight_our(row):
+    if row["Çalışma"] == "Bu çalışma":
+        return ["background-color: #ffe082; color: #000000"] * len(row)
+    return [""] * len(row)
+
+st.dataframe(
+    ldf.style.apply(highlight_our, axis=1),
+    use_container_width=True, hide_index=True
+)
+st.caption("* Cs-137'de sayısal HVL tablosu yok; Almousa değeri 0.6 MeV μm'den hesaplandı.")
+
+lit_c1, lit_c2 = st.columns(2)
+with lit_c1:
+    st.metric("En iyi rakip (gamma)", "Lakshminarayana 2022", delta="HVL: 2.72 cm — bizden %15 kötü", delta_color="inverse")
+    st.metric("Bizim avantajımız", "Lu₂O₃ x=20 mol%", delta="HVL: 2.37 cm — en iyi", delta_color="off")
+with lit_c2:
+    st.metric("Termal nötron istisnası", "Lakshminarayana 2022", delta="Gd+Sm: σ_T = 736 cm⁻¹ (bizden 2.3×)", delta_color="inverse")
+    st.metric("Bizim nötron sonucumuz", "Gd₂O₃ x=20 mol%", delta="Σ_a = 320 cm⁻¹", delta_color="off")
+
+with st.expander("Neden üstünüz? — Detaylı analiz"):
+    st.markdown("""
+**1. Konsantrasyon avantajı:**
+- Ilik (2022): Yb₂O₃ yalnızca **1 mol%** test edilmiş. Kendi makaleleri "daha yüksek mol% ile performans artırılabilir" diyor. Biz bu öneriyi **20 mol%** ile yanıtlıyoruz.
+- Almousa (2024): Gd₂O₃ en fazla **10 mol%** ile sınırlı. Biz 20 mol%'te %8 daha iyi sonuç elde ediyoruz.
+
+**2. Matris saflığı:**
+SiO₂ (Almousa), ZnO (Ilik, Almuqrin) ve Li₂O (Lakshminarayana) gibi düşük-Z bileşenler, ağır elementin ağırlık fraksiyonunu seyreltir ve HVL'yi yükseltir. Saf **B₂O₃–Na₂O matrisimiz** bu seyreltme etkisinden arınmıştır.
+
+**3. Termal nötron istisnası — Lakshminarayana 2022:**
+Gd₂O₃ + Sm₂O₃ kombinasyonu σ_T = **736 cm⁻¹** üretiyor (bizim Gd: 320 cm⁻¹, 2.3× daha iyi).
+Ancak aynı sistemin gamma HVL = 2.72 cm — bizim Lu₂O₃'ten %15 kötü.
+→ Gamma **VE** termal nötron aynı anda optimize edilememektedir; tek oksit sistemimiz bu dengeyi görünür kılmaktadır.
+""")
+
 # ── Proje Özeti ───────────────────────────────────────────────────────────────
 st.divider()
 st.subheader("Proje Özeti")
