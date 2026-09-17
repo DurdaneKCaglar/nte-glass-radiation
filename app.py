@@ -339,7 +339,7 @@ except FileNotFoundError:
 
 # ── GEANT4 Monte Carlo Doğrulaması ───────────────────────────────────────────
 st.divider()
-st.subheader("GEANT4 v11.3.2 Monte Carlo Doğrulaması")
+st.subheader("GEANT4 v11.3.2 Doğrulaması — Gamma ve Termal Nötron HP")
 st.caption("Fizik listesi: FTFP_BERT_HP | Nötron: G4NDL4.7.1 | Bileşim: x = 20 mol%")
 
 g4_tab1, g4_tab2 = st.tabs(["🔆 Gamma (Cs-137)", "⚛️ Termal Nötron HP"])
@@ -473,7 +473,7 @@ Gd₂O₃ ≫ Eu₂O₃ > Dy₂O₃ > diğerleri
 **Literatürde ilk:** elshabaan2025 bu sistemde yalnızca La, Nd, Gd, Ho, Er, Yb oksitlerini ölçmüştür (x=1 mol%).
 **Eu₂O₃, Tb₂O₃, Dy₂O₃, Tm₂O₃, Lu₂O₃ ve Y₂O₃** için 50B₂O₃–50Na₂O matrisindeki parametreler literatürde ilk defa bu çalışmada hesaplandı.
 
-**GEANT4 v11.3.2 Monte Carlo Doğrulaması (x = 20 mol%):**
+**GEANT4 v11.3.2 Doğrulaması — Gamma ve Termal Nötron HP (x = 20 mol%):**
 - Gamma (Cs-137): GEANT4 HVL, Julia/Phy-X'ten %17–21 büyük → buildup etkisi. Lu₂O₃ > Gd₂O₃ sıralaması korunuyor.
 - Nötron HP: GEANT4 FTFP_BERT_HP, Julia/ENDF ile < 2% uyum → Gd 320.4 cm⁻¹ (Julia 323.8), Lu 12.60 cm⁻¹ (Julia 12.44).
 - 1M ve 10M sonuçları özdeş (fark < 0.5%); 1M istatistiksel olarak yeterli.
