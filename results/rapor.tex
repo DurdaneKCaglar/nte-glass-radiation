@@ -942,7 +942,7 @@ Gd$_2$O$_3$ gamma zırhlamada 6.\ sıradadır, ancak nötron zırhlamada $\sigma
 
 % ─────────────────────────────────────────────────────────────────────────────
 % ─────────────────────────────────────────────────────────────────────────────
-\section{GEANT4 v11.4.2 Doğrulaması: Gamma ve Termal Nötron HP}
+\section{GEANT4 v11.4.2 Doğrulaması (Monte Carlo): Gamma ve Termal Nötron HP}
 % ─────────────────────────────────────────────────────────────────────────────
 
 \subsection{Simülasyon Yapılandırması}
@@ -1048,30 +1048,30 @@ Derinlik (cm) & $I$ & $I/I_0$ & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) & MF
 
 \begin{table}[H]
 \centering
-\caption{Tüm 9 oksit: Julia/Phy-X ve GEANT4 v11.4.2 (1M) gamma karşılaştırması; Cs-137, 25~cm derinlik, $x=10$ mol\% ve $x=20$ mol\%}
+\caption{Tüm 9 oksit: Julia/Phy-X ve GEANT4 v11.4.2 (1M) gamma karşılaştırması; Cs-137, 25~cm derinlik, $x=10$, $x=15$ ve $x=20$ mol\%}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begin{tabular}{lcccccccc}
 \toprule
-\textbf{Bileşim} & \multicolumn{2}{c}{\textbf{Julia/Phy-X ($x=20$)}} & \multicolumn{2}{c}{\textbf{GEANT4 1M, $x=10$}} & \multicolumn{2}{c}{\textbf{GEANT4 1M, $x=20$}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
- & $\mu$ (cm$^{-1}$) & HVL (cm) & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) \\
+\textbf{Bileşim} & \multicolumn{2}{c}{\textbf{Julia/Phy-X ($x=20$)}} & \multicolumn{2}{c}{\textbf{GEANT4 1M, $x=10$}} & \multicolumn{2}{c}{\textbf{GEANT4 1M, $x=15$}} & \multicolumn{2}{c}{\textbf{GEANT4 1M, $x=20$}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & $\mu$ (cm$^{-1}$) & HVL (cm) & $\mu_{\mathrm{eff}}$ & HVL (cm) & $\mu_{\mathrm{eff}}$ & HVL (cm) & $\mu_{\mathrm{eff}}$ & HVL (cm) \\
 \midrule
-Lu$_2$O$_3$ & 0{,}292 & 2{,}373 & 0{,}2057 & 3{,}369 & 0{,}2392 & 2{,}898 \\
-Yb$_2$O$_3$ & 0{,}290 & 2{,}388 & 0{,}2028 & 3{,}418 & 0{,}2437 & \textbf{2{,}844} \\
-Tm$_2$O$_3$ & 0{,}288 & 2{,}402 & 0{,}1998 & 3{,}469 & 0{,}2389 & 2{,}901 \\
-Dy$_2$O$_3$ & 0{,}267 & 2{,}591 & 0{,}1921 & 3{,}609 & 0{,}2270 & 3{,}054 \\
-Tb$_2$O$_3$ & 0{,}266 & 2{,}606 & 0{,}1904 & 3{,}640 & 0{,}2231 & 3{,}106 \\
-Gd$_2$O$_3$ & 0{,}264 & 2{,}621 & 0{,}1880 & 3{,}687 & 0{,}2178 & 3{,}183 \\
-Eu$_2$O$_3$ & 0{,}264 & 2{,}624 & 0{,}1863 & 3{,}721 & 0{,}2166 & 3{,}200 \\
-La$_2$O$_3$ & 0{,}253 & 2{,}742 & 0{,}1798 & 3{,}856 & 0{,}2060 & 3{,}364 \\
-Y$_2$O$_3$  & 0{,}191 & 3{,}630 & 0{,}1469 & 4{,}719 & 0{,}1509 & 4{,}593 \\
+Lu$_2$O$_3$ & 0{,}292 & 2{,}373 & 0{,}2057 & 3{,}369 & 0{,}2240 & 3{,}095 & 0{,}2392 & 2{,}898 \\
+Yb$_2$O$_3$ & 0{,}290 & 2{,}388 & 0{,}2028 & 3{,}418 & 0{,}2203 & 3{,}147 & 0{,}2437 & \textbf{2{,}844} \\
+Tm$_2$O$_3$ & 0{,}288 & 2{,}402 & 0{,}1998 & 3{,}469 & 0{,}2172 & 3{,}191 & 0{,}2389 & 2{,}901 \\
+Dy$_2$O$_3$ & 0{,}267 & 2{,}591 & 0{,}1921 & 3{,}609 & 0{,}2070 & 3{,}349 & 0{,}2270 & 3{,}054 \\
+Tb$_2$O$_3$ & 0{,}266 & 2{,}606 & 0{,}1904 & 3{,}640 & 0{,}2032 & 3{,}412 & 0{,}2231 & 3{,}106 \\
+Gd$_2$O$_3$ & 0{,}264 & 2{,}621 & 0{,}1880 & 3{,}687 & 0{,}2012 & 3{,}445 & 0{,}2178 & 3{,}183 \\
+Eu$_2$O$_3$ & 0{,}264 & 2{,}624 & 0{,}1863 & 3{,}721 & 0{,}1986 & 3{,}490 & 0{,}2166 & 3{,}200 \\
+La$_2$O$_3$ & 0{,}253 & 2{,}742 & 0{,}1798 & 3{,}856 & 0{,}1891 & 3{,}666 & 0{,}2060 & 3{,}364 \\
+Y$_2$O$_3$  & 0{,}191 & 3{,}630 & 0{,}1469 & 4{,}719 & 0{,}1461 & 4{,}744 & 0{,}1509 & 4{,}593 \\
 \bottomrule
 \end{tabular}}
 \\\vspace{2pt}
-{\footnotesize Buildup ($x=20$): Yb $+19{,}1\%$, Y $+26{,}5\%$, ortalama $\approx+21\%$. G4 $x=10$ ve $x=20$: 1M foton her birinde. Sıralama: Julia = GEANT4 (özdeş).}
+{\footnotesize Buildup ($x=20$): Yb $+19{,}1\%$, Y $+26{,}5\%$, ortalama $\approx+21\%$. G4 $x=10$, $x=15$ ve $x=20$: 1M foton her birinde. Sıralama: Julia = GEANT4 (özdeş). Y$_2$O$_3$: $x=10\to15$ arasında $+0{,}5\%$ anomali istatistiksel gürültü sınırındadır.}
 \end{table}
 
-Tablonun dört temel mesajı vardır. (1) \textbf{Konsantrasyon etkisi belirgindir}: $x=20$ mol\% için HVL değerleri $x=10$ mol\% değerlerinden \%14--19 daha düşüktür; Yb$_2$O$_3$ örneğinde $3{,}418$~cm'den $2{,}844$~cm'e iyileşme gözlemlenmektedir. (2) \textbf{GEANT4 sıralaması Julia/Phy-X sıralamasını birebir doğrulamaktadır}: $x=20$'de Yb$_2$O$_3 \approx$ Lu$_2$O$_3 >$ Tm$_2$O$_3 > \ldots >$ Y$_2$O$_3$; Beer-Lambert hesabı sıra koruyan (\textit{rank-preserving}) bir yaklaşımdır. (3) \textbf{Buildup etkisi $Z$ ile ters orantılıdır}: yüksek $Z$ elementlerde (Yb: $Z=70$, $+19{,}1\%$) foto-elektrik soğurma daha yönlü olduğundan saçılan foton katkısı düşük kalırken, düşük $Z$'li Y ($Z=39$, $+26{,}5\%$) en büyük sapmayı göstermektedir. (4) \textbf{Tüm bileşimler için GEANT4 HVL değerleri Julia/Phy-X değerlerinin $\%19$--$27$ üzerindedir}; dolayısıyla gerçek zırhlama tasarımında $\approx 21\%$ güvenlik payı bırakılmalıdır.
+Tablonun dört temel mesajı vardır. (1) \textbf{Konsantrasyon etkisi belirgindir ve monotondur}: $x=10\to15\to20$ mol\% ilerledikçe HVL düzenli biçimde azalmaktadır; Lu$_2$O$_3$ örneğinde $3{,}369\to3{,}095\to2{,}898$~cm. (2) \textbf{GEANT4 sıralaması Julia/Phy-X sıralamasını birebir doğrulamaktadır}: $x=20$'de Yb$_2$O$_3 \approx$ Lu$_2$O$_3 >$ Tm$_2$O$_3 > \ldots >$ Y$_2$O$_3$; Beer-Lambert hesabı sıra koruyan (\textit{rank-preserving}) bir yaklaşımdır. (3) \textbf{Buildup etkisi $Z$ ile ters orantılıdır}: yüksek $Z$ elementlerde (Yb: $Z=70$, $+19{,}1\%$) foto-elektrik soğurma daha yönlü olduğundan saçılan foton katkısı düşük kalırken, düşük $Z$'li Y ($Z=39$, $+26{,}5\%$) en büyük sapmayı göstermektedir. (4) \textbf{Tüm bileşimler için GEANT4 HVL değerleri Julia/Phy-X değerlerinin $\%19$--$27$ üzerindedir}; dolayısıyla gerçek zırhlama tasarımında $\approx 21\%$ güvenlik payı bırakılmalıdır.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \subsection{Matris Kompozisyon Optimizasyonu: GEANT4 Doğrulaması}
@@ -1086,7 +1086,7 @@ karşılaştırılmıştır (Tablo~\ref{tab:comp_opt}).
 \begin{table}[H]
 \centering
 \caption{Matris kompozisyon senaryoları: GEANT4 v11.4.2, 1M foton,
-  25~cm, asimptotik HVL$_\infty$ (z=25~cm); Yb$_2$O$_3$ / Lu$_2$O$_3$, $x=20$~mol\%}
+  25~cm, asimptotik HVL$_\infty$ (z=25~cm); tüm 9 oksit, $x=20$~mol\%}
 \label{tab:comp_opt}
 \small
 \begin{tabular}{lccccc}
@@ -1096,8 +1096,9 @@ karşılaştırılmıştır (Tablo~\ref{tab:comp_opt}).
 REF $50$-$30$-$20$ & 0{,}60 & 3{,}43--3{,}45 & 2{,}844--2{,}898 & -- & Güvenli \\
 $60$-$20$-$20$     & 0{,}33 & 3{,}31--3{,}33 & 2{,}901--3{,}499\textsuperscript{†} & $+0{,}1$–$+4{,}2\%$ & Güvenli \\
 $40$-$40$-$20$     & 1{,}00 & --              & Analitik $\approx-16\%$\textsuperscript{‡} & -- & Kristalleşir \\
-$47{,}1$-$32{,}9$-$20$ ($R\!=\!0{,}70$) & 0{,}70 & 3{,}46--3{,}48 & 2{,}761--2{,}818 & $-0{,}9$–$-4{,}7\%$ & Güvenli \\
+$47{,}1$-$32{,}9$-$20$ ($R\!=\!0{,}70$) & 0{,}70 & 2{,}59--3{,}48 & 2{,}761--4{,}543\textsuperscript{$\star$} & $-0{,}7$–$-4{,}7\%$ & Güvenli \\
 $39{,}5$-$35{,}5$-$25$ ($R\!=\!0{,}90$) & 0{,}90 & 3{,}63--3{,}82 & 2{,}482--2{,}790\textsuperscript{§} & $-10{,}2$–$-14{,}4\%$ & Riskli \\
+$62$-$23$-$15$ (BO-SAFE)\textsuperscript{$\parallel$} & 0{,}37 & 3{,}01--3{,}05 & 3{,}243--3{,}346 & $+11{,}8$–$+15{,}4\%$ & Güvenli \\
 \bottomrule
 \end{tabular}
 \\\vspace{2pt}
@@ -1106,7 +1107,36 @@ $39{,}5$-$35{,}5$-$25$ ($R\!=\!0{,}90$) & 0{,}90 & 3{,}63--3{,}82 & 2{,}482--2{,
   Yoğunluk düşüşü ($\Delta\rho\approx-0{,}12$~g/cm$^3$) dominant etkendir.\\
 \textsuperscript{‡}~$R=1{,}00$ bor anomalisi sınırı; cam kristalleşeceğinden GEANT4 koşturulmamıştır.\\
 \textsuperscript{§}~Lu$_2$O$_3$: $-14{,}4\%$, Yb$_2$O$_3$: $-11{,}3\%$,
-  Tm$_2$O$_3$: $-11{,}2\%$, Dy$_2$O$_3$: $-10{,}8\%$, Tb$_2$O$_3$: $-10{,}2\%$.}
+  Tm$_2$O$_3$: $-11{,}2\%$, Dy$_2$O$_3$: $-10{,}8\%$, Tb$_2$O$_3$: $-10{,}2\%$.\\
+\textsuperscript{$\parallel$}~Bayesian Optimizasyon Mod A önerisi; Lu: $3{,}243$~cm, Yb: $3{,}302$~cm, Tm: $3{,}346$~cm.
+  RE=15 ve yüksek B nedeniyle yoğunluk düşmüş, REF'ten kötü sonuç vermiştir.\\
+\textsuperscript{$\star$}~Tüm 9 oksit GEANT4 v11.4.2 ile doğrulanmıştır (bkz.\ Tablo~\ref{tab:r070_all}).}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{R=0{,}70 kompozisyonu ($47{,}1$B$_2$O$_3$--$32{,}9$Na$_2$O--$20$RE$_2$O$_3$): tüm 9 oksit GEANT4 doğrulaması}
+\label{tab:r070_all}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Oksit} & \textbf{REF HVL (cm)} & \textbf{R=0{,}70 HVL (cm)} & $\Delta$\textbf{HVL} & \textbf{Sıralama} \\
+\midrule
+Lu$_2$O$_3$ & 2{,}898 & \textbf{2{,}761} & $-4{,}7\%$ & 1 \\
+Yb$_2$O$_3$ & 2{,}844 & \textbf{2{,}818} & $-0{,}9\%$ & 2 \\
+Tm$_2$O$_3$ & 2{,}901 & 2{,}872          & $-1{,}0\%$ & 3 \\
+Dy$_2$O$_3$ & 3{,}054 & 3{,}029          & $-0{,}8\%$ & 4 \\
+Tb$_2$O$_3$ & 3{,}106 & 3{,}082          & $-0{,}8\%$ & 5 \\
+Gd$_2$O$_3$ & 3{,}183 & 3{,}152          & $-1{,}0\%$ & 6 \\
+Eu$_2$O$_3$ & 3{,}200 & 3{,}177          & $-0{,}7\%$ & 7 \\
+La$_2$O$_3$ & 3{,}364 & 3{,}326          & $-1{,}1\%$ & 8 \\
+Y$_2$O$_3$  & 4{,}593 & 4{,}543          & $-1{,}1\%$ & 9 \\
+\bottomrule
+\end{tabular}
+\\\vspace{2pt}
+{\footnotesize REF: $50$B$_2$O$_3$--$30$Na$_2$O--$20$RE$_2$O$_3$, $R=0{,}60$. Tüm simülasyonlar 1M foton, 25~cm derinlik.
+Sıralama REF ile özdeş: R=0{,}70 kompozisyonu oksit tercihini değiştirmemektedir.
+Lu$_2$O$_3$'teki $-4{,}7\%$ kazanç diğer oksitlerden belirgin biçimde büyüktür.}
 \end{table}
 
 \textbf{60B$_2$O$_3$--20Na$_2$O--20RE$_2$O$_3$ ($R=0{,}33$).}
@@ -1131,9 +1161,9 @@ göstermektedir; ancak üretilemez bir senaryo olduğundan bu değer uygulanamaz
 \textbf{47{,}1B$_2$O$_3$--32{,}9Na$_2$O--20RE$_2$O$_3$ ($R=0{,}70$).}
 $R=0{,}70$, eriyik söndürme yöntemiyle üretilebilen cam için
 literatürde kabul edilen üst sınırdır.
-MOFA/MOPSO optimizasyonu bu sınırda Lu$_2$O$_3$ ve Yb$_2$O$_3$ bileşimlerini önermiştir.
-GEANT4 doğrulaması Lu$_2$O$_3$'te $-4{,}7\%$, Yb$_2$O$_3$'te $-0{,}9\%$ HVL
-iyileşmesi vermiştir.
+2D Pareto grid analizi bu kompozisyonun tüm 9 oksit için optimal köşe olduğunu göstermiştir.
+GEANT4 ile tüm 9 oksit doğrulanmış; Lu$_2$O$_3$'te $-4{,}7\%$, diğer oksitlerde $-0{,}7$--$-1{,}1\%$ HVL
+iyileşmesi elde edilmiştir (Tablo~\ref{tab:r070_all}). Sıralama REF ile özdeş kalmıştır.
 Na$_2$O artışının ($+2{,}9$~mol\%) yoğunluğa yansıması
 ($\Delta\rho \approx +0{,}03$~g/cm$^3$) beklenen iyileşmeyi kısmen sağlarken
 artan buildup katkısı kazancı sınırlamaktadır.

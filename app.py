@@ -471,10 +471,11 @@ Radyasyon olarak iyi (≈−16%) ama **cam üretilemez**.
         """)
     with col2:
         st.success("""
-**R=0.70 güvenli seçim:**
-Lu₂O₃: −4.7% · Yb₂O₃: −0.9%
-Cam stabilitesi korunuyor.
-Referansa göre anlamlı, uygulanabilir iyileşme.
+**R=0.70 güvenli seçim — tüm 9 oksit doğrulandı:**
+Lu₂O₃: −4.7% · Yb₂O₃: −0.9% · Tm₂O₃: −1.0%
+Dy₂O₃: −0.8% · Tb₂O₃: −0.8% · Gd₂O₃: −1.0%
+Eu₂O₃: −0.7% · La₂O₃: −1.1% · Y₂O₃: −1.1%
+Sıralama REF ile özdeş. Cam stabilitesi korunuyor.
         """)
         st.warning("""
 **R=0.90 yüksek performans, yapısal risk:**
