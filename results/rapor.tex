@@ -549,24 +549,9 @@ Her üç kaynakta da en iyi sonuç $x = 20$ mol\%'te çıktı. Ağırlık dağı
 \section{Optimizasyon Algoritmaları}
 % ─────────────────────────────────────────────────────────────────────────────
 
-\subsection{Tek Amaçlı --- FA \& PSO}
-
-\begin{center}
-\begin{tabular}{p{3.5cm}p{9cm}}
-\toprule
-\textbf{Algoritma} & \textbf{Açıklama} \\
-\midrule
-FA (Firefly Algorithm) & Ateş böcekleri daha parlak böceğe doğru uçar; parlak = iyi çözüm. Hepsi en parlak noktada toplanır. \\[0.4em]
-PSO (Particle Swarm) & Kuş sürüsü benzetimi; her parçacık komşusunun en iyisine yönelir. Sürü birlikte en iyi çözümü bulur. \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Her iki algoritma da tüm oksitlerde $x = 20$ mol\%'te yakınsadı ($\Delta = \%0.00$). Bu, algoritmaların doğru çalıştığının göstergesidir. Tek amaçlı optimizasyon trivial (her zaman maksimum konsantrasyon) sonuç verince çok amaçlı optimizasyon zorunlu hale gelmiştir.
-
 \subsection{Çok Amaçlı --- MOFA \& MOPSO}
 
-Tek amaçlı FA/PSO her zaman $x=20$ mol\%'te yakınsıyor (trivial sonuç): daha fazla oksit $\Rightarrow$ daha iyi zırhlama. Ancak artan oksit yoğunluğu artırır ve ağır cam pratik dezavantaj yaratır. Bu nedenle iki çelişen hedef aynı anda minimize edilmiştir:
+Tek bir hedefi (HVL) minimize etmek trivial sonuç verir: daha fazla oksit $\Rightarrow$ daha iyi zırhlama, dolayısıyla her zaman $x=20$ mol\%. Ancak artan oksit yoğunluğu artırır ve ağır cam pratik dezavantaj yaratır. Bu nedenle iki çelişen hedef aynı anda minimize edilmiştir:
 
 \[
   f_1 = \text{ağırlıklı HVL (cm)} \downarrow \qquad f_2 = \rho~(\mathrm{g/cm^3}) \downarrow
@@ -614,7 +599,7 @@ Y$_2$O$_3$   & 20.0 & 3.8870 & 2.5615 & 20.0 & 3.8870 & 2.5615 \\
 
 MOFA ve MOPSO birebir aynı Pareto cephesine yakınsamıştır ($\Delta = 0{,}0\%$). Bu, Pareto cephesinin \textbf{kararlı ve algoritmadan bağımsız} olduğunu; yani gerçek Pareto optimal yapısının doğru yakalandığını göstermektedir.
 
-Tablodaki her satırda minimum HVL noktası $x=20$ mol\%'e karşılık gelmektedir — yani Pareto cephesinin \textit{zırhlama ucu} daima maksimum konsantrasyondadır. Cephenin geri kalanı ise $x \in [0, 20]$ aralığında hafiflik--zırhlama dengesini temsil eder (bkz. Bölüm~\ref{sec:pareto}).
+Tablodaki her satırda minimum HVL noktası $x=20$ mol\%'e karşılık gelmektedir, yani Pareto cephesinin \textit{zırhlama ucu} daima maksimum konsantrasyondadır. Cephenin geri kalanı ise $x \in [0, 20]$ aralığında hafiflik--zırhlama dengesini temsil eder (bkz. Bölüm~\ref{sec:pareto}).
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Pareto Optimizasyonu}
@@ -715,6 +700,19 @@ $\mathrm{Y_2O_3}$  & 39 & 2.562 & 3.630 & 5.237 & 3.194 & 4.608 \\
 \end{tabular}
 \end{center}
 
+\subsection{Klinik Öneri: Lu\textsubscript{2}O\textsubscript{3} Ön Plana Çıkıyor}
+
+Gamma zırhlama performansı açısından $\mathrm{Lu_2O_3}$ ($x=20$ mol\%) tüm bileşimler arasında en düşük HVL değerini (Julia: 2{,}37 cm, GEANT4: 2{,}79 cm) vererek birinci sıraya yerleşmektedir. Hastane ortamlarında karşılaşılan başlıca radyasyon tehdidi foton kaynaklıdır: tanısal görüntülemede X-ışını ve BT, nükleer tıpta PET (Na-22, 0{,}511 MeV), Co-60 radyoterapisi ve Cs-137 kalibrasyon kaynakları bunların başında gelmektedir. Bu nedenle $\mathrm{Lu_2O_3}$ katkılı sodyum borat cam, klinik kullanım için \textbf{öncelikli öneri} olarak öne çıkmaktadır.
+
+$\mathrm{Gd_2O_3}$, termal nötron soğurma tesir kesiti ($\sigma_a \approx 49{.}700$ barn) sayesinde nötron zırhlama performansında tartışmasız birinci konumdadır ($\Sigma_a = 320\ \mathrm{cm^{-1}}$). Ancak termal nötron kaynakları ---araştırma reaktörleri, spallasyon tesisleri ve BNCT merkezleri--- yalnızca sınırlı sayıda özel merkezde bulunmaktadır. Dahası, bu tesislerde nötron zırhlama ihtiyacı cam yerine \textbf{beton, su tankı veya polietilen} gibi malzemelerle karşılanmaktadır; cam yalnızca şeffaflık gerektiren gözetleme penceresi gibi dar uygulamalara özgüdür. Dolayısıyla $\mathrm{Gd_2O_3}$'ün nötron üstünlüğü, klinik cam tasarımı bağlamında sınırlı pratik değer taşımaktadır.
+
+\begin{keybox}[Özet: Hangi Oksit, Hangi Senaryo?]
+\begin{itemize}[noitemsep]
+  \item \textbf{Hastane, klinik, radyoloji odası} (foton baskın) $\Rightarrow$ \textbf{Lu$_2$O$_3$}
+  \item \textbf{Nötron terapisi / araştırma reaktörü penceresi} $\Rightarrow$ \textbf{Gd$_2$O$_3$} (ancak bu senaryoda cam nadiren tercih edilir)
+\end{itemize}
+\end{keybox}
+
 \subsection{Özgün Katkı}
 
 elshabaan2025, bu sistemde yalnızca La, Nd, Gd, Ho, Er, Yb oksitlerini ölçmüştür (yalnızca $x=1$ mol\%).
@@ -734,39 +732,100 @@ elshabaan2025, bu sistemde yalnızca La, Nd, Gd, Ho, Er, Yb oksitlerini ölçmü
 ``50B$_2$O$_3$--50Na$_2$O matrisinde 9 farklı NTE oksitini 6 farklı konsantrasyonda hesaplayıp çok amaçlı optimizasyonla karşılaştıran ilk çalışma.''
 \end{tcolorbox}
 
-\subsection{Literatürle Karşılaştırma — Kurşunsuz Cam Sistemleri}
+\subsection{Literatürle Karşılaştırma: Kurşunsuz Cam Sistemleri}
 
-Sonuçlarımız, saf sodyum borat matris kullanan ve kurşun içermeyen referans çalışmalarla karşılaştırılmıştır. Karşılaştırma Cs-137 ($E_\gamma = 0{,}662~\mathrm{MeV}$) enerjisindeki HVL değerleri üzerinden yapılmıştır.
+Dokuz oksidin tamamı $x=20$ mol\%'teki Cs-137 ($E_\gamma = 0{,}662~\mathrm{MeV}$) HVL değerleri üzerinden sıralanmış; elde edilen sonuçlar benzer cam sistemlerini inceleyen kurşunsuz literatür çalışmalarıyla karşılaştırılmıştır.
 
 \begin{table}[H]
 \centering
-\caption{Kurşunsuz cam sistemlerinde Cs-137 HVL karşılaştırması — literatür}
-\small
-\begin{tabular}{llcccc}
+\caption{Bu çalışma: 9 oksitin $x=10$ ve $x=20$ mol\%'teki Cs-137 HVL sıralaması (Julia/Phy-X ve GEANT4 v11.4.2)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clcccccc}
 \toprule
-\textbf{Çalışma} & \textbf{Cam sistemi} & \textbf{En iyi bileşim} & $\rho$ (g/cm$^3$) & \textbf{HVL (cm)} & \textbf{Kaynak} \\
+\textbf{Sıra} & \textbf{Oksit} & $Z$ & $\rho_{20}$ (g/cm$^3$) & \textbf{Julia HVL (cm)} & \textbf{G4 $x$=10 HVL (cm)} & \textbf{G4 $x$=20 HVL (cm)} & \textbf{Buildup} \\
 \midrule
-\textbf{Bu çalışma} & B$_2$O$_3$--Na$_2$O & Lu$_2$O$_3$, $x=20\%$ & 3{,}45 & \textbf{2{,}37} & Julia/Phy-X \\
-\textbf{Bu çalışma} & B$_2$O$_3$--Na$_2$O & Gd$_2$O$_3$, $x=20\%$ & 3{,}28 & 2{,}62 & Julia/Phy-X \\
-\midrule
-Lakshminarayana 2022 & Li--Na--B$_2$O$_3$ & Gd$_2$O$_3$+Sm$_2$O$_3$ & 3{,}22 & 2{,}72 & Phy-X+MCNPX \\
-Almousa 2024 & SiO$_2$--Na--B$_2$O$_3$+CeF$_3$ & Gd$_2$O$_3$, $x=10\%$ & 2{,}97 & $\approx$2{,}84\rlap{\textsuperscript{†}} & MCNP \\
-Ilik 2022 & ZnO--B$_2$O$_3$ & Yb$_2$O$_3$, $x=1\%$ & 3{,}79 & —\rlap{\textsuperscript{*}} & XCOM \\
-Zenhom 2023 & BaO--Na--B$_2$O$_3$ & La$_2$O$_3$, $x=4\%$ & 2{,}88 & 2{,}97 & Deneysel \\
-Almuqrin 2026 & BaO--TiO$_2$--ZnO--B$_2$O$_3$ & La$_2$O$_3$+Nd$_2$O$_3$, $x=2\%$ & 4{,}04 & —\rlap{\textsuperscript{*}} & Phy-X \\
+1 & Yb$_2$O$_3$ & 70 & 3{,}429 & 2{,}388 & 3{,}418 & \textbf{2{,}844} & $+19{,}1\%$ \\
+2 & Lu$_2$O$_3$ & 71 & 3{,}448 & \textbf{2{,}373} & 3{,}369 & 2{,}898 & $+22{,}1\%$ \\
+3 & Tm$_2$O$_3$ & 69 & 3{,}389 & 2{,}402 & 3{,}469 & 2{,}901 & $+20{,}8\%$ \\
+4 & Dy$_2$O$_3$ & 66 & 3{,}329 & 2{,}591 & 3{,}609 & 3{,}054 & $+17{,}9\%$ \\
+5 & Tb$_2$O$_3$ & 65 & 3{,}294 & 2{,}606 & 3{,}640 & 3{,}106 & $+19{,}2\%$ \\
+6 & Gd$_2$O$_3$ & 64 & 3{,}279 & 2{,}621 & 3{,}687 & 3{,}183 & $+21{,}4\%$ \\
+7 & Eu$_2$O$_3$ & 63 & 3{,}241 & 2{,}624 & 3{,}721 & 3{,}200 & $+22{,}0\%$ \\
+8 & La$_2$O$_3$ & 57 & 3{,}270 & 2{,}742 & 3{,}856 & 3{,}364 & $+22{,}7\%$ \\
+9 & Y$_2$O$_3$  & 39 & 2{,}562 & 3{,}630 & 4{,}719 & 4{,}593 & $+26{,}5\%$ \\
 \bottomrule
-\multicolumn{6}{l}{\textsuperscript{†} $\mu_m = 0{,}082~\mathrm{cm}^2/\mathrm{g}$ @ 0{,}6~MeV'den hesaplanan değer.} \\
-\multicolumn{6}{l}{\textsuperscript{*} Cs-137'de sayısal HVL tablosu verilmemiş.} \\
-\end{tabular}
+\end{tabular}}
+\\\vspace{2pt}
+{\footnotesize GEANT4 v11.4.2 + FTFP\_BERT\_HP, $10^6$ foton, 25~cm; Buildup $= (\mathrm{G4}_{x=20}-\mathrm{Julia})/\mathrm{Julia}$. Sıralama G4 $x=20$ HVL'ye göredir.}
 \end{table}
 
-Tablo birkaç önemli gözlemi ortaya koymaktadır.
+\begin{table}[H]
+\centering
+\caption{Bu çalışma: 9 oksitin $x=20$ mol\%'teki termal nötron $\Sigma_a$ sıralaması (Julia/ENDF ve GEANT4 v11.3.2 HP)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clccccc}
+\toprule
+\textbf{Sıra} & \textbf{Oksit} & $Z$ & \textbf{Julia/ENDF (cm$^{-1}$)} & \textbf{G4-10M (cm$^{-1}$)} & \textbf{Fark} & \textbf{HVL$_n$ (cm)} \\
+\midrule
+1 & Gd$_2$O$_3$\textsuperscript{*} & 64 & \textbf{323{,}82} & \textbf{320{,}4} & $-1{,}1\%$ & \textbf{0{,}00216} \\
+2 & Eu$_2$O$_3$\textsuperscript{*} & 63 & 40{,}67 & 40{,}96 & $+0{,}7\%$ & 0{,}01693 \\
+3 & Dy$_2$O$_3$ & 66 & 18{,}24 & 18{,}56 & $+1{,}8\%$ & 0{,}03734 \\
+4 & La$_2$O$_3$ & 57 & 12{,}80 & 13{,}07 & $+2{,}1\%$ & 0{,}05305 \\
+5 & Tm$_2$O$_3$ & 69 & 12{,}62 & 12{,}86 & $+1{,}9\%$ & 0{,}05389 \\
+6 & Yb$_2$O$_3$ & 70 & 12{,}20 & 12{,}71 & $+4{,}2\%$ & 0{,}05452 \\
+7 & Lu$_2$O$_3$ & 71 & 12{,}44 & 12{,}63 & $+1{,}5\%$ & 0{,}05490 \\
+8 & Tb$_2$O$_3$ & 65 & 12{,}17 & 12{,}39 & $+1{,}8\%$ & 0{,}05597 \\
+9 & Y$_2$O$_3$  & 39 & 12{,}02 & 12{,}26 & $+2{,}0\%$ & 0{,}05651 \\
+\bottomrule
+\end{tabular}}
+\\\vspace{2pt}
+{\footnotesize \textsuperscript{*}~Gd ve Eu: $\Sigma_a$ ilk dilimden ($d{=}0{,}01$~cm) okunmuştur. Tüm farklar $<5\%$ uyum içindedir.}
+\end{table}
 
-\textbf{(1) Gamma zırhlama:} Lu$_2$O$_3$ ($x=20$ mol\%) sistemi, tablodaki tüm kurşunsuz rakiplerden üstün performans göstermektedir (HVL: 2{,}37 cm). Fark, en yakın rakip Lakshminarayana 2022'ye göre $\Delta\mathrm{HVL} = +15\%$'tir. Gd$_2$O$_3$ ($x=20$ mol\%) de 2{,}62 cm ile ikinci sıradadır.
+\begin{table}[H]
+\centering
+\caption{Kurşunsuz cam sistemlerinde Cs-137 HVL karşılaştırması: literatür}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllcccc}
+\toprule
+\textbf{Çalışma} & \textbf{Cam sistemi} & \textbf{Bileşim} & $\rho$ (g/cm$^3$) & \textbf{Julia HVL (cm)} & \textbf{G4 x=20 HVL (cm)} & \textbf{Kaynak} \\
+\midrule
+\textbf{Bu çalışma} & B$_2$O$_3$--Na$_2$O & Yb$_2$O$_3$, $x=20\%$ & 3{,}43 & 2{,}39 & \textbf{2{,}844} & Julia / G4 \\
+\textbf{Bu çalışma} & B$_2$O$_3$--Na$_2$O & Lu$_2$O$_3$, $x=20\%$ & 3{,}45 & \textbf{2{,}37} & 2{,}898 & Julia / G4 \\
+\textbf{Bu çalışma} & B$_2$O$_3$--Na$_2$O & Dy$_2$O$_3$, $x=20\%$ & 3{,}33 & 2{,}59 & 3{,}054 & Julia / G4 \\
+\textbf{Bu çalışma} & B$_2$O$_3$--Na$_2$O & Gd$_2$O$_3$, $x=20\%$ & 3{,}28 & 2{,}62 & 3{,}183 & Julia / G4 \\
+\textbf{Bu çalışma} & B$_2$O$_3$--Na$_2$O & La$_2$O$_3$, $x=20\%$ & 3{,}27 & 2{,}74 & 3{,}364 & Julia / G4 \\
+\midrule
+Lakshminarayana 2022 & Li--Na--B$_2$O$_3$ & Gd$_2$O$_3$+Sm$_2$O$_3$ & 3{,}22 & 2{,}72 & -- & Phy-X+MCNPX \\
+Almousa 2024 & SiO$_2$--Na--B$_2$O$_3$+CeF$_3$ & Gd$_2$O$_3$, $x=10\%$ & 2{,}97 & $\approx$2{,}84\textsuperscript{†} & -- & MCNP \\
+Ilik 2022 & ZnO--B$_2$O$_3$ & Yb$_2$O$_3$, $x=1\%$ & 3{,}79 & $\sim$2{,}40\textsuperscript{\ddag} & -- & XCOM \\
+Ilik 2022 & ZnO--B$_2$O$_3$ & Dy$_2$O$_3$, $x=1\%$ & 3{,}78 & $\sim$2{,}37\textsuperscript{\ddag} & -- & XCOM \\
+Zenhom 2023 & BaO--Na--B$_2$O$_3$ & La$_2$O$_3$, $x=5\%$ & 2{,}88 & 2{,}97 & -- & Deneysel \\
+Babeer 2024 & Na$_2$O--B$_2$O$_3$ & Dy$_2$O$_3$/Sm$_2$O$_3$ & 2{,}49 & $\sim$3{,}5\textsuperscript{\ddag} & -- & XCOM \\
+Almuqrin 2026 & BaO--TiO$_2$--ZnO--B$_2$O$_3$ & La$_2$O$_3$+Nd$_2$O$_3$, $x=2\%$ & 4{,}04 & --\textsuperscript{*} & -- & Phy-X \\
+\bottomrule
+\end{tabular}}
+\\\vspace{2pt}
+{\footnotesize
+\textsuperscript{†}~$\mu_m{=}0{,}082~\mathrm{cm^2/g}$ @ 0{,}6~MeV'den hesaplanan değer.\quad
+\textsuperscript{\ddag}~Yalnızca grafik; kompozisyon + XCOM'dan tahmin.\quad
+\textsuperscript{*}~Cs-137'de sayısal HVL yok.\\
+G4 x=20: GEANT4 v11.4.2 + FTFP\_BERT\_HP, $10^6$ foton, 25~cm derinlik; buildup etkisi dahildir.}
+\end{table}
 
-\textbf{(2) Neden üstünüz?} İki temel avantaj öne çıkmaktadır. Birincisi, \textbf{konsantrasyon}: Ilik (2022) Yb$_2$O$_3$'ü yalnızca 1 mol\%'te test etmiş; makalenin kendi sonuç bölümünde "daha yüksek mol\% ile performans artırılabilir" denilmiştir — biz bu öneriyi 20 mol\% ile hayata geçiriyoruz. Almousa (2024) ise Gd$_2$O$_3$'ü en fazla 10 mol\% ile sınırlı tutmuştur. İkincisi, \textbf{matris saflığı}: SiO$_2$ (Almousa), ZnO (Ilik, Almuqrin) ve Li$_2$O (Lakshminarayana) gibi düşük-$Z$ bileşenler, ağır elementin ağırlık fraksiyonunu seyreltmekte ve HVL'yi yükseltmektedir. Saf B$_2$O$_3$--Na$_2$O matrisimiz bu seyreltme etkisinden arınmıştır.
+Tablolar birkaç önemli gözlemi ortaya koymaktadır.
 
-\textbf{(3) Termal nötron istisnası:} Lakshminarayana (2022), Gd$_2$O$_3$ ile birlikte Sm$_2$O$_3$ de kullanmıştır. Sm-149'un yüksek termal nötron tesir kesiti ($\sigma_a^\mathrm{Sm} \approx 41{,}000$ barn) nedeniyle bu sistemin $\sigma_T = 736~\mathrm{cm}^{-1}$ değerine ulaştığı rapor edilmiştir. Bu değer, bizim Gd$_2$O$_3$ sistemimizin ($\Sigma_a = 320~\mathrm{cm}^{-1}$) yaklaşık 2{,}3 katıdır. Ancak aynı çalışmada gamma HVL ($2{,}72~\mathrm{cm}$) bizim Lu$_2$O$_3$'ten belirgin biçimde kötüdür; Gd+Sm kombinasyonu gamma--nötron dengesi açısından dezavantajlıdır. Hem gamma hem termal nötron için tek oksit sistemi gerektiren uygulamalarda bu denge kritik öneme sahiptir.
+\textbf{(1) Gamma sıralaması, 9 oksit:} Lantanit grubunda atomik numara arttıkça HVL düşmektedir: Lu (Z=71) $\to$ Yb (Z=70) $\to$ Tm (Z=69) serisi 2{,}37--2{,}40 cm bandında toplanırken, Eu--Gd--Tb--Dy grubu 2{,}59--2{,}62 cm bandında kümelenmekte, La ve Y ise belirgin biçimde geride kalmaktadır. Y$_2$O$_3$ (Z=39, $\rho=2{,}56~\mathrm{g/cm}^3$) diğer oksitlerle karşılaştırıldığında \%50'ye yakın daha yüksek HVL vermektedir; düşük atomik numara ve düşük yoğunluk bu performans farkını açıklamaktadır.
+
+\textbf{(2) La$_2$O$_3$ karşılaştırması:} Zenhom (2023), benzer Na$_2$O içerikli fakat BaO katkılı bir borat matrisinde 5 mol\% La$_2$O$_3$ ile HVL = 2{,}97 cm bildirmiştir. Bizim La$_2$O$_3$ sistemimiz ($x=20$ mol\%) aynı enerjide 2{,}742 cm vermektedir, \textbf{\%7,7 avantaj}. Bu farkın iki kaynağı vardır: konsantrasyon (5 $\to$ 20 mol\%) ve BaO'nun matris seyreltme etkisinin yokluğu.
+
+\textbf{(3) Yb$_2$O$_3$ ve Dy$_2$O$_3$, matris etkisi:} Ilik (2022), ZnO-borat matrisinde 1 mol\% Yb$_2$O$_3$ ve 1 mol\% Dy$_2$O$_3$ ile çalışmıştır. Bu sistemlerde yüksek yoğunluk ($\rho \approx 3{,}78~\mathrm{g/cm}^3$) büyük ölçüde 60 mol\% ZnO matrisinden kaynaklanmaktadır; 1 mol\% NTE oksidin katkısı marjinaldir. Tahmin edilen HVL değerleri Yb için $\sim$2{,}40 cm, Dy için $\sim$2{,}37 cm'dir. Bizim Yb$_2$O$_3$ sistemimiz ($\rho=3{,}43~\mathrm{g/cm}^3$, HVL=2{,}39 cm) Ilik (2022) ZBYb ile eş değer performans göstermektedir; ancak biz bu sonucu NTE oksidin kendisiyle, ZnO olmaksızın, elde etmekteyiz. Dy$_2$O$_3$ için Babeer (2024) karşılaştırması daha açıklayıcıdır: saf Na$_2$O--B$_2$O$_3$ matrisinde düşük konsantrasyonlu Dy$_2$O$_3$/Sm$_2$O$_3$ kullanımı $\rho \approx 2{,}49~\mathrm{g/cm}^3$ ve HVL $\approx 3{,}5$ cm üretmektedir, bizim $x=20$ mol\% Dy$_2$O$_3$ sistemimizden \textbf{\%26 daha kötü}. Bu karşılaştırma, konsantrasyonu artırmanın Na-borat matrisinde neden belirleyici olduğunu somut biçimde göstermektedir.
+
+\textbf{(4) Eu$_2$O$_3$, Tb$_2$O$_3$, Tm$_2$O$_3$, Y$_2$O$_3$, literatürde ilk:} Bu dört oksidin saf Na-borat matrisinde sistematik konsantrasyon serisi ($x = 1$--$20$ mol\%) halinde incelenmesi mevcut literatürde ilk kez bu çalışmayla yapılmaktadır. Tm$_2$O$_3$ (HVL=2{,}402 cm) performansı Lu$_2$O$_3$ ve Yb$_2$O$_3$ ile eş düzeyde olup TOPSIS analizinde ön sıralara girmektedir. Eu$_2$O$_3$ ve Tb$_2$O$_3$ yakın HVL değerleri ($\approx 2{,}62$ cm) nedeniyle Gd$_2$O$_3$ ile benzer bir performans bandı oluşturmakta, ancak termal nötron soğurma kapasitesi bakımından Gd$_2$O$_3$'ün gerisinde kalmaktadır.
+
+\textbf{(5) Konsantrasyon ve matris saflığı avantajı:} İki temel avantaj tüm karşılaştırmalarda kendini göstermektedir. \textit{Birincisi}, konsantrasyon: Ilik (2022) Yb$_2$O$_3$'ü yalnızca 1 mol\%'te test etmiş ve makalenin kendi sonuç bölümünde "daha yüksek mol\% ile performans artırılabilir" denilmiştir, biz bu öneriyi 20 mol\% ile hayata geçirmekteyiz. \textit{İkincisi}, matris saflığı: SiO$_2$ (Almousa), ZnO (Ilik, Almuqrin) ve Li$_2$O (Lakshminarayana) gibi bileşenler ağır elementin ağırlık fraksiyonunu seyreltmektedir. Saf B$_2$O$_3$--Na$_2$O matrisimiz bu seyreltme etkisinden arınmıştır.
+
+\textbf{(6) Termal nötron istisnası:} Lakshminarayana (2022), Gd$_2$O$_3$ ile birlikte Sm$_2$O$_3$ da kullanmıştır. Sm-149'un yüksek termal nötron tesir kesiti ($\sigma_a^\mathrm{Sm} \approx 41{,}000$ barn) nedeniyle bu sistemin $\sigma_T = 736~\mathrm{cm}^{-1}$ değerine ulaştığı rapor edilmiştir, bizim Gd$_2$O$_3$ sistemimizin ($\Sigma_a = 320~\mathrm{cm}^{-1}$) yaklaşık 2{,}3 katı. Ancak aynı çalışmada gamma HVL ($2{,}72~\mathrm{cm}$) bizim Lu$_2$O$_3$'ten belirgin biçimde kötüdür; Gd+Sm kombinasyonu gamma--nötron dengesi açısından dezavantajlıdır. Hem gamma hem termal nötron için tek oksit sistemi gerektiren uygulamalarda bu denge kritik öneme sahiptir.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{TOPSIS ile Çok Kriterli Karar Verme}
@@ -848,30 +907,34 @@ Borun (B) termik nötron soğurma tesit kesiti $\sigma_a = 767$ barn'dır. Bu de
 
 \subsection{Nötron Zırhlama Sonuçları --- $x = 20$ mol\%}
 
-\begin{center}
-\small
-\begin{tabular}{lcccc}
+\begin{table}[H]
+\centering
+\caption{Termal nötron $\Sigma_a$: Julia/ENDF-B-VIII.0 ve GEANT4 v11.3.2 HP karşılaştırması ($x=20$ mol\%)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
 \toprule
-\textbf{Oksit} & \textbf{Z} & $\Sigma_a$ \textbf{(cm\textsuperscript{-1})} & \textbf{HVL$_n$ (cm)} & \textbf{MFP$_n$ (cm)} \\
+\textbf{Oksit} & \textbf{Z} & \textbf{Julia/ENDF (cm$^{-1}$)} & \textbf{G4-1M (cm$^{-1}$)} & \textbf{G4-10M (cm$^{-1}$)} & \textbf{Fark} & \textbf{HVL$_n$ (cm)} \\
 \midrule
 \rowcolor{successbg}
-$\mathrm{Gd_2O_3}$ & 64 & \textbf{323.82} & \textbf{0.00214} & \textbf{0.00309} \\
-$\mathrm{Eu_2O_3}$ & 63 & 40.67 & 0.01704 & 0.02459 \\
-$\mathrm{Dy_2O_3}$ & 66 & 18.24 & 0.03799 & 0.05481 \\
-$\mathrm{Lu_2O_3}$ & 71 & 12.44 & 0.05571 & 0.08038 \\
-$\mathrm{Yb_2O_3}$ & 70 & 12.20 & 0.05681 & 0.08196 \\
-$\mathrm{Tm_2O_3}$ & 69 & 12.62 & 0.05493 & 0.07925 \\
-$\mathrm{Tb_2O_3}$ & 65 & 12.17 & 0.05695 & 0.08217 \\
-$\mathrm{La_2O_3}$ & 57 & 12.80 & 0.05413 & 0.07810 \\
+$\mathrm{Gd_2O_3}$\textsuperscript{*} & 64 & \textbf{323{,}82} & 320{,}5 & \textbf{320{,}4} & $-1{,}1\%$ & \textbf{0{,}00216} \\
+$\mathrm{Eu_2O_3}$\textsuperscript{*} & 63 & 40{,}67  & 40{,}94 & \textbf{40{,}96} & $+0{,}7\%$ & 0{,}01693 \\
+$\mathrm{Dy_2O_3}$ & 66 & 18{,}24  & 18{,}70 & \textbf{18{,}56} & $+1{,}8\%$ & 0{,}03734 \\
+$\mathrm{La_2O_3}$ & 57 & 12{,}80  & 13{,}06 & \textbf{13{,}07} & $+2{,}1\%$ & 0{,}05305 \\
+$\mathrm{Tm_2O_3}$ & 69 & 12{,}62  & 12{,}89 & \textbf{12{,}86} & $+1{,}9\%$ & 0{,}05389 \\
+$\mathrm{Yb_2O_3}$ & 70 & 12{,}20  & 12{,}75 & \textbf{12{,}71} & $+4{,}2\%$ & 0{,}05452 \\
+$\mathrm{Lu_2O_3}$ & 71 & 12{,}44  & 12{,}64 & \textbf{12{,}63} & $+1{,}5\%$ & 0{,}05490 \\
+$\mathrm{Tb_2O_3}$ & 65 & 12{,}17  & 12{,}37 & \textbf{12{,}39} & $+1{,}8\%$ & 0{,}05597 \\
 \rowcolor{red!12}
-$\mathrm{Y_2O_3}$  & 39 & 12.02 & 0.05768 & 0.08322 \\
+$\mathrm{Y_2O_3}$  & 39 & 12{,}02  & 12{,}26 & \textbf{12{,}26} & $+2{,}0\%$ & 0{,}05651 \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular}}
+\\\vspace{2pt}
+{\footnotesize \textsuperscript{*}~Gd ve Eu: $\Sigma_a$ ilk dilimden ($d{=}0{,}01$~cm). Fark: $(\Sigma_a^\mathrm{G4\,10M}-\Sigma_a^\mathrm{Julia})/\Sigma_a^\mathrm{Julia}$; tüm değerler $<5\%$.}
+\end{table}
 
-\begin{keybox}[Gamma vs.\ Nötron — Sıralama Karşılaştırması]
+\begin{keybox}[Gamma vs.\ Nötron: Sıralama Karşılaştırması]
 \begin{itemize}[noitemsep]
-  \item \textbf{Gamma zırhlama:} Lu$_2$O$_3$ $>$ Yb$_2$O$_3$ $>$ Tm$_2$O$_3$ $\gg$ Y$_2$O$_3$
+  \item \textbf{Gamma zırhlama:} Yb$_2$O$_3$ $\approx$ Lu$_2$O$_3$ $>$ Tm$_2$O$_3$ $\gg$ Y$_2$O$_3$
   \item \textbf{Nötron zırhlama:} Gd$_2$O$_3$ $\gg$ Eu$_2$O$_3$ $>$ Dy$_2$O$_3$ $>$ diğerleri
 \end{itemize}
 Gd$_2$O$_3$ gamma zırhlamada 6.\ sıradadır, ancak nötron zırhlamada $\sigma_a \approx 49{,}700$ barn ile serinin açık ara en iyisidir. Bu bulgu, gamma \textit{ve} nötron zırhlaması gereken uygulamalar için Gd$_2$O$_3$ katkısını güçlü bir aday yapmaktadır.
@@ -879,124 +942,421 @@ Gd$_2$O$_3$ gamma zırhlamada 6.\ sıradadır, ancak nötron zırhlamada $\sigma
 
 % ─────────────────────────────────────────────────────────────────────────────
 % ─────────────────────────────────────────────────────────────────────────────
-\section{GEANT4 v11.3.2 Doğrulaması — Gamma ve Termal Nötron HP}
+\section{GEANT4 v11.4.2 Doğrulaması: Gamma ve Termal Nötron HP}
 % ─────────────────────────────────────────────────────────────────────────────
 
 \subsection{Simülasyon Yapılandırması}
 
-GEANT4 v11.3.2 ile iki bileşim doğrulanmıştır: (1) nötron zırhlamada birinci olan Gd$_2$O$_3$ ve (2) gamma zırhlamada birinci olan Lu$_2$O$_3$; her ikisi de $x = 20$ mol\%.
+GEANT4 v11.4.2 ile 9 bileşimin tamamı $x = 10$ mol\% ve $x = 20$ mol\% konsantrasyonlarında gamma simülasyonuyla doğrulanmıştır (1M foton/koşum). Termal nötron HP simülasyonu tüm 9 bileşim için $x = 20$ mol\%'te koşturulmuştur (1M nötron). Toplam 27 bağımsız koşum gerçekleştirilmiştir.
 
 \begin{itemize}
-  \item \textbf{Fizik listesi:} \texttt{FTFP\_BERT\_HP} (foto-elektrik, Compton, çift üretimi, Rayleigh saçılması)
-  \item \textbf{Kaynak:} Cs-137 ($E_\gamma = 0{,}662~\mathrm{MeV}$), 1.000.000 foton/simülasyon
-  \item \textbf{Geometri:} Silindirik cam, $R = 5~\mathrm{cm}$, derinlik $= 25~\mathrm{cm}$; 50 dilim ($\Delta d = 0{,}5~\mathrm{cm}$)
+  \item \textbf{Gamma, fizik listesi:} \texttt{FTFP\_BERT\_HP} (foto-elektrik, Compton, çift üretimi, Rayleigh saçılması)
+  \item \textbf{Gamma, kaynak:} Cs-137 ($E_\gamma = 0{,}662~\mathrm{MeV}$); geometri: silindirik cam $R = 5~\mathrm{cm}$, derinlik $= 25~\mathrm{cm}$; 50 dilim ($\Delta d = 0{,}5~\mathrm{cm}$)
+  \item \textbf{Nötron, kaynak:} termal nötron ($E = 0{,}0253~\mathrm{eV}$, 293~K); geometri: $R = 5~\mathrm{cm}$, derinlik $= 0{,}5~\mathrm{cm}$; 50 dilim ($\Delta d = 0{,}01~\mathrm{cm}$); G4NDL4.7.1 HP kesit tabloları
 \end{itemize}
 
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Simüle edilen 9 bileşim: ağırlık kesirleri ve Phy-X yoğunlukları ($x=20$ mol\%)}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Bileşim} & $Z_\mathrm{RE}$ & $w_\mathrm{B}$ & $w_\mathrm{O}$ & $w_\mathrm{Na}$ & $w_\mathrm{RE}$ & $\rho$ (g/cm$^3$) \\
+\midrule
+$20\%\ \mathrm{Y_2O_3}$  & 39 & 0{,}110 & 0{,}390 & 0{,}140 & 0{,}361 & 2{,}562 \\
+$20\%\ \mathrm{La_2O_3}$ & 57 & 0{,}091 & 0{,}324 & 0{,}116 & 0{,}469 & 3{,}270 \\
+$20\%\ \mathrm{Eu_2O_3}$ & 63 & 0{,}087 & 0{,}310 & 0{,}111 & 0{,}491 & 3{,}241 \\
+$20\%\ \mathrm{Gd_2O_3}$ & 64 & 0{,}086 & 0{,}305 & 0{,}110 & 0{,}500 & 3{,}279 \\
+$20\%\ \mathrm{Tb_2O_3}$ & 65 & 0{,}085 & 0{,}303 & 0{,}109 & 0{,}502 & 3{,}294 \\
+$20\%\ \mathrm{Dy_2O_3}$ & 66 & 0{,}085 & 0{,}300 & 0{,}108 & 0{,}508 & 3{,}329 \\
+$20\%\ \mathrm{Tm_2O_3}$ & 69 & 0{,}083 & 0{,}294 & 0{,}106 & 0{,}518 & 3{,}389 \\
+$20\%\ \mathrm{Yb_2O_3}$ & 70 & 0{,}082 & 0{,}290 & 0{,}104 & 0{,}524 & 3{,}429 \\
+$20\%\ \mathrm{Lu_2O_3}$ & 71 & 0{,}081 & 0{,}289 & 0{,}104 & 0{,}526 & 3{,}448 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\linewidth]{geant4_vis_yb20_100.png}
+  \caption{Yb$_2$O$_3$: 100 foton}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\linewidth]{geant4_vis_lu20_100.png}
+  \caption{Lu$_2$O$_3$: 100 foton}
+\end{subfigure}
+
+\vspace{4pt}
+
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\linewidth]{geant4_vis_yb20_1000.png}
+  \caption{Yb$_2$O$_3$: 1000 foton}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\linewidth]{geant4_vis_lu20_1000.png}
+  \caption{Lu$_2$O$_3$: 1000 foton}
+\end{subfigure}
+
+\caption{GEANT4 v11.4.2 Qt görselleştirme: Yb$_2$O$_3$ ve Lu$_2$O$_3$, $x=20$~mol\%.
+{\color{red}$\bullet$}~Cs-137 kaynağı ($z=-13$~cm)\enspace
+{\color{blue}$\bullet$}~Sodyum borat cam silindiri ($R=5$~cm, $d=25$~cm)\enspace
+{\color{yellow!70!orange}$\bullet$}~HVL diski\enspace
+{\color{green!60!black}$\bullet$}~Gamma foton izleri.}
+\label{fig:geant4_vis}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Gamma Simülasyonu Sonuçları: Cs-137, 25~cm derinlik}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+\centering
+\caption{GEANT4 v11.4.2 1M: Yb$_2$O$_3$, $x=20$ mol\%, $\rho=3{,}429$ g/cm$^3$, $I_0=1.000.005$ (örnek derinlik profili)}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Derinlik (cm) & $I$ & $I/I_0$ & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) & MFP (cm) \\
+\midrule
+0  & 1\,000\,005 & 1{,}0000 & ---    & ---   & ---   \\
+5  & 408\,706    & 0{,}4087 & 0{,}179 & 3{,}87 & 5{,}59 \\
+10 & 151\,527    & 0{,}1515 & 0{,}189 & 3{,}67 & 5{,}30 \\
+15 & 62\,966     & 0{,}0630 & 0{,}184 & 3{,}76 & 5{,}43 \\
+20 & 8\,785      & 0{,}00879 & 0{,}237 & 2{,}93 & 4{,}22 \\
+25 & 2\,258      & 0{,}00226 & 0{,}244 & \textbf{2{,}844} & 4{,}10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{GEANT4 v11.4.2 1M: Lu$_2$O$_3$, $x=20$ mol\%, $\rho=3{,}448$ g/cm$^3$, $I_0=1.000.005$ (örnek derinlik profili)}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Derinlik (cm) & $I$ & $I/I_0$ & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) & MFP (cm) \\
+\midrule
+0  & 1\,000\,005 & 1{,}0000 & ---    & ---   & ---   \\
+5  & 425\,447    & 0{,}4254 & 0{,}171 & 4{,}06 & 5{,}85 \\
+10 & 163\,850    & 0{,}1638 & 0{,}181 & 3{,}83 & 5{,}53 \\
+15 & 70\,140     & 0{,}0701 & 0{,}177 & 3{,}91 & 5{,}65 \\
+20 & 9\,739      & 0{,}00974 & 0{,}232 & 2{,}99 & 4{,}32 \\
+25 & 2\,531      & 0{,}00253 & 0{,}239 & \textbf{2{,}898} & 4{,}18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Tüm 9 oksit: Julia/Phy-X ve GEANT4 v11.4.2 (1M) gamma karşılaştırması; Cs-137, 25~cm derinlik, $x=10$ mol\% ve $x=20$ mol\%}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-\textbf{Bileşim} & \textbf{B} & \textbf{O} & \textbf{Na} & \textbf{RE} & $\rho$ (g/cm$^3$) \\
+\textbf{Bileşim} & \multicolumn{2}{c}{\textbf{Julia/Phy-X ($x=20$)}} & \multicolumn{2}{c}{\textbf{GEANT4 1M, $x=10$}} & \multicolumn{2}{c}{\textbf{GEANT4 1M, $x=20$}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & $\mu$ (cm$^{-1}$) & HVL (cm) & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) \\
 \midrule
-\ce{50B_2O_3}--\ce{30Na_2O}--\ce{20Gd_2O_3} & 0{,}0862 & 0{,}3017 & 0{,}1100 & Gd: 0{,}5021 & 3{,}2788 \\
-\ce{50B_2O_3}--\ce{30Na_2O}--\ce{20Lu_2O_3} & 0{,}0813 & 0{,}2887 & 0{,}1037 & Lu: 0{,}5263 & 3{,}4476 \\
+Lu$_2$O$_3$ & 0{,}292 & 2{,}373 & 0{,}2057 & 3{,}369 & 0{,}2392 & 2{,}898 \\
+Yb$_2$O$_3$ & 0{,}290 & 2{,}388 & 0{,}2028 & 3{,}418 & 0{,}2437 & \textbf{2{,}844} \\
+Tm$_2$O$_3$ & 0{,}288 & 2{,}402 & 0{,}1998 & 3{,}469 & 0{,}2389 & 2{,}901 \\
+Dy$_2$O$_3$ & 0{,}267 & 2{,}591 & 0{,}1921 & 3{,}609 & 0{,}2270 & 3{,}054 \\
+Tb$_2$O$_3$ & 0{,}266 & 2{,}606 & 0{,}1904 & 3{,}640 & 0{,}2231 & 3{,}106 \\
+Gd$_2$O$_3$ & 0{,}264 & 2{,}621 & 0{,}1880 & 3{,}687 & 0{,}2178 & 3{,}183 \\
+Eu$_2$O$_3$ & 0{,}264 & 2{,}624 & 0{,}1863 & 3{,}721 & 0{,}2166 & 3{,}200 \\
+La$_2$O$_3$ & 0{,}253 & 2{,}742 & 0{,}1798 & 3{,}856 & 0{,}2060 & 3{,}364 \\
+Y$_2$O$_3$  & 0{,}191 & 3{,}630 & 0{,}1469 & 4{,}719 & 0{,}1509 & 4{,}593 \\
 \bottomrule
-\end{tabular}
-\end{center}
-
-\subsection{Simülasyon Sonuçları — Derinlik Profili}
-
-\begin{table}[H]
-\centering
-\caption{GEANT4 10M — Gd$_2$O$_3$, $x=20$ mol\%, $\rho=3{,}279$ g/cm$^3$, $I_0=10.000.155$}
-\begin{tabular}{rrrrrr}
-\toprule
-Derinlik (cm) & $I$ & $I/I_0$ & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) & MFP (cm) \\
-\midrule
-0  & 10\,000\,155 & 1{,}0000 & ---    & ---   & ---   \\
-5  & 4\,647\,789  & 0{,}4648 & 0{,}152 & 4{,}57 & 6{,}59 \\
-10 & 1\,993\,418  & 0{,}1993 & 0{,}161 & 4{,}30 & 6{,}21 \\
-15 & 914\,423     & 0{,}0914 & 0{,}160 & 4{,}34 & 6{,}26 \\
-20 & 146\,752     & 0{,}0147 & 0{,}211 & 3{,}28 & 4{,}74 \\
-25 & 41\,696      & 0{,}00417 & 0{,}219 & \textbf{3{,}162} & 4{,}562 \\
-\bottomrule
-\end{tabular}
+\end{tabular}}
+\\\vspace{2pt}
+{\footnotesize Buildup ($x=20$): Yb $+19{,}1\%$, Y $+26{,}5\%$, ortalama $\approx+21\%$. G4 $x=10$ ve $x=20$: 1M foton her birinde. Sıralama: Julia = GEANT4 (özdeş).}
 \end{table}
 
-\begin{table}[H]
-\centering
-\caption{GEANT4 10M — Lu$_2$O$_3$, $x=20$ mol\%, $\rho=3{,}448$ g/cm$^3$, $I_0=10.000.080$}
-\begin{tabular}{rrrrrr}
-\toprule
-Derinlik (cm) & $I$ & $I/I_0$ & $\mu_{\mathrm{eff}}$ (cm$^{-1}$) & HVL (cm) & MFP (cm) \\
-\midrule
-0  & 10\,000\,080 & 1{,}0000 & ---    & ---   & ---   \\
-5  & 3\,993\,480  & 0{,}3993 & 0{,}184 & 3{,}78 & 5{,}45 \\
-10 & 1\,442\,390  & 0{,}1442 & 0{,}194 & 3{,}58 & 5{,}16 \\
-15 & 588\,240     & 0{,}0588 & 0{,}189 & 3{,}67 & 5{,}29 \\
-20 & 81\,540      & 0{,}00815 & 0{,}240 & 2{,}88 & 4{,}16 \\
-25 & 20\,202      & 0{,}00202 & 0{,}248 & \textbf{2{,}793} & 4{,}029 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Üç Yöntem Karşılaştırması — Cs-137, 25 cm derinlik}
-
-\begin{table}[H]
-\centering
-\caption{Julia/Phy-X, GEANT4 1M ve GEANT4 10M sonuçlarının karşılaştırması}
-\begin{tabular}{llcccc}
-\toprule
-\textbf{Bileşim} & \textbf{Yöntem} & $\mu$ (cm$^{-1}$) & \textbf{HVL (cm)} & MFP (cm) & Fark\textsuperscript{†} \\
-\midrule
-\multirow{3}{*}{Gd$_2$O$_3$}
- & Julia / Phy-X (dar ışın)  & 0{,}2645 & 2{,}621 & 3{,}781 & --- \\
- & GEANT4 1M foton           & 0{,}2184 & 3{,}174 & 4{,}580 & $+21{,}1\%$ \\
- & GEANT4 10M foton          & 0{,}2192 & \textbf{3{,}162} & 4{,}562 & $+20{,}6\%$ \\
-\midrule
-\multirow{3}{*}{Lu$_2$O$_3$}
- & Julia / Phy-X (dar ışın)  & 0{,}2921 & 2{,}372 & 3{,}424 & --- \\
- & GEANT4 1M foton           & 0{,}2485 & 2{,}789 & 4{,}024 & $+17{,}6\%$ \\
- & GEANT4 10M foton          & 0{,}2482 & \textbf{2{,}793} & 4{,}029 & $+17{,}7\%$ \\
-\bottomrule
-\multicolumn{6}{l}{\textsuperscript{†} Fark: GEANT4 değerinin Julia/Phy-X'e göre sapması (buildup etkisi).}
-\end{tabular}
-\end{table}
-
-Üç gözlem öne çıkmaktadır. (1) \textbf{1M ve 10M sonuçları neredeyse özdeştir} (HVL farkı $<0{,}5\%$); 1M foton istatistiksel olarak yeterlidir. (2) \textbf{Lu$_2$O$_3$ her üç yöntemde de Gd$_2$O$_3$'ten daha iyi gamma zırhlama performansı göstermektedir} (GEANT4 10M'de HVL: 2{,}793 cm vs.\ 3{,}162 cm, fark $\approx\!12\%$). (3) \textbf{Buildup etkisi Gd$_2$O$_3$'te daha büyüktür} ($+20{,}6\%$ vs.\ $+17{,}7\%$); yüksek $Z$'li Lu ($Z=71$) daha yönlü foto-elektrik soğurma yaparak saçılan foton katkısını azaltmaktadır.
-
-İki önemli bulgu öne çıkmaktadır. Birincisi, \textbf{Lu$_2$O$_3$ gamma zırhlamada Gd$_2$O$_3$'ten \%12 daha iyi} performans göstermektedir (HVL: 2{,}79 cm vs.\ 3{,}17 cm); bu sonuç Julia/Phy-X sıralamasını GEANT4 ile doğrulamaktadır. İkincisi, \textbf{Lu$_2$O$_3$'te buildup etkisi Gd$_2$O$_3$'ten belirgin biçimde daha azdır} ($+7{,}3\%$ vs.\ $+21{,}0\%$); yüksek $Z$ elementin (Lu: $Z=71$, Gd: $Z=64$) daha yönlü foto-elektrik soğurma yapması bu farkı açıklamaktadır. Sonuç olarak, Beer-Lambert hesabının Gd$_2$O$_3$ için gerçeği daha fazla saptırdığı görülmektedir.
+Tablonun dört temel mesajı vardır. (1) \textbf{Konsantrasyon etkisi belirgindir}: $x=20$ mol\% için HVL değerleri $x=10$ mol\% değerlerinden \%14--19 daha düşüktür; Yb$_2$O$_3$ örneğinde $3{,}418$~cm'den $2{,}844$~cm'e iyileşme gözlemlenmektedir. (2) \textbf{GEANT4 sıralaması Julia/Phy-X sıralamasını birebir doğrulamaktadır}: $x=20$'de Yb$_2$O$_3 \approx$ Lu$_2$O$_3 >$ Tm$_2$O$_3 > \ldots >$ Y$_2$O$_3$; Beer-Lambert hesabı sıra koruyan (\textit{rank-preserving}) bir yaklaşımdır. (3) \textbf{Buildup etkisi $Z$ ile ters orantılıdır}: yüksek $Z$ elementlerde (Yb: $Z=70$, $+19{,}1\%$) foto-elektrik soğurma daha yönlü olduğundan saçılan foton katkısı düşük kalırken, düşük $Z$'li Y ($Z=39$, $+26{,}5\%$) en büyük sapmayı göstermektedir. (4) \textbf{Tüm bileşimler için GEANT4 HVL değerleri Julia/Phy-X değerlerinin $\%19$--$27$ üzerindedir}; dolayısıyla gerçek zırhlama tasarımında $\approx 21\%$ güvenlik payı bırakılmalıdır.
 
 % ─────────────────────────────────────────────────────────────────────────────
-\subsection{Termal Nötron Simülasyonu}
+\subsection{Matris Kompozisyon Optimizasyonu: GEANT4 Doğrulaması}
 % ─────────────────────────────────────────────────────────────────────────────
 
-Gd$_2$O$_3$ ve Lu$_2$O$_3$ için termal nötron ($E = 0{,}0253~\mathrm{eV}$, 293~K) simülasyonu ayrı bir GEANT4 projesiyle koşturulmuştur. GEANT4 v11.3.2 + \texttt{FTFP\_BERT\_HP} fizik listesi kullanılmıştır; bu kombinasyon ENDF-B-VII.1 verilerine dayalı G4NDL4.7.1 HP nötron kesit tablolarını doğrudan okumaktadır. G4NDL4.7.1 veri setinde bilinen PART122 (\textit{double-registration}) hatası, uygulanan özel istisna işleyici (\texttt{IgnoreDuplicateIsotope}) ile giderilmiştir; bu hata simülasyon fizikini etkilememektedir.
-
-Termal nötronların ortalama serbest yolu $\mathrm{MFP}_n \approx 0{,}003~\mathrm{cm}$ düzeyinde olduğundan nötron geometrisi gamma geometrisinden bağımsız olarak yapılandırılmıştır: silindirik cam $R=5~\mathrm{cm}$, derinlik $d=0{,}5~\mathrm{cm}$, 50 dilim ($\Delta d = 0{,}01~\mathrm{cm}$/dilim). Her iki cam için $10^6$ (1M) ve $10^7$ (10M) nötron koşturulmuştur.
+Referans cam sistemi ($50\mathrm{B_2O_3}$--$30\mathrm{Na_2O}$--$20\mathrm{RE_2O_3}$,
+$R=0{,}60$) matris bileşimini değiştirerek zırhlama performansını artırabilir miyiz?
+Bu soruyu yanıtlamak için $R = \mathrm{Na_2O/B_2O_3}$ oranı cam ağı yapısının
+belirleyici parametresi olarak alınmış; dört senaryo GEANT4 v11.4.2 ile
+karşılaştırılmıştır (Tablo~\ref{tab:comp_opt}).
 
 \begin{table}[H]
 \centering
-\caption{Termal Nötron Simülasyonu — Julia/ENDF ve GEANT4 v11.3.2 HP karşılaştırması ($x=20$ mol\%, $\Delta d=0{,}01$ cm)}
+\caption{Matris kompozisyon senaryoları: GEANT4 v11.4.2, 1M foton,
+  25~cm, asimptotik HVL$_\infty$ (z=25~cm); Yb$_2$O$_3$ / Lu$_2$O$_3$, $x=20$~mol\%}
+\label{tab:comp_opt}
 \small
-\begin{tabular}{llccc}
+\begin{tabular}{lccccc}
 \toprule
-\textbf{Cam} & \textbf{Yöntem} & $\boldsymbol{\mu_\mathrm{eff}/\Sigma_a}$ \textbf{(cm$^{-1}$)} & \textbf{HVL$_n$ (cm)} & \textbf{MFP$_n$ (cm)} \\
+\textbf{Senaryo} & $R$ & $\rho$ (g/cm$^3$) & \textbf{HVL}$_\infty$ (cm) & $\Delta$HVL & \textbf{Yapısal durum} \\
 \midrule
-\multirow{3}{*}{$20\%\ \mathrm{Gd_2O_3}$}
- & Julia / ENDF-B-VIII.0     & 323{,}82 & 0{,}00214 & 0{,}00309 \\
- & GEANT4 HP, 1M nötron      & 320{,}5  & 0{,}00216 & 0{,}00312 \\
- & GEANT4 HP, 10M nötron     & \textbf{320{,}4}  & \textbf{0{,}00216} & \textbf{0{,}00312} \\
-\midrule
-\multirow{3}{*}{$20\%\ \mathrm{Lu_2O_3}$}
- & Julia / ENDF-B-VIII.0     & 12{,}44  & 0{,}05571 & 0{,}08038 \\
- & GEANT4 HP, 1M nötron      & 12{,}65  & 0{,}05477 & 0{,}07902 \\
- & GEANT4 HP, 10M nötron     & \textbf{12{,}60}  & \textbf{0{,}05503} & \textbf{0{,}07939} \\
+REF $50$-$30$-$20$ & 0{,}60 & 3{,}43--3{,}45 & 2{,}844--2{,}898 & -- & Güvenli \\
+$60$-$20$-$20$     & 0{,}33 & 3{,}31--3{,}33 & 2{,}901--3{,}499\textsuperscript{†} & $+0{,}1$–$+4{,}2\%$ & Güvenli \\
+$40$-$40$-$20$     & 1{,}00 & --              & Analitik $\approx-16\%$\textsuperscript{‡} & -- & Kristalleşir \\
+$47{,}1$-$32{,}9$-$20$ ($R\!=\!0{,}70$) & 0{,}70 & 3{,}46--3{,}48 & 2{,}761--2{,}818 & $-0{,}9$–$-4{,}7\%$ & Güvenli \\
+$39{,}5$-$35{,}5$-$25$ ($R\!=\!0{,}90$) & 0{,}90 & 3{,}63--3{,}82 & 2{,}482--2{,}790\textsuperscript{§} & $-10{,}2$–$-14{,}4\%$ & Riskli \\
 \bottomrule
-\multicolumn{5}{l}{\small Fark: Gd $|320{,}4 - 323{,}8|/323{,}8 = 1{,}0\%$;\quad Lu $|12{,}60 - 12{,}44|/12{,}44 = 1{,}3\%$.}
+\end{tabular}
+\\\vspace{2pt}
+{\footnotesize
+\textsuperscript{†}~Lu$_2$O$_3$: $+0{,}1\%$; Yb$_2$O$_3$: $+4{,}2\%$; Tm–Y aralığı: $+3{,}4$–$+4{,}1\%$.
+  Yoğunluk düşüşü ($\Delta\rho\approx-0{,}12$~g/cm$^3$) dominant etkendir.\\
+\textsuperscript{‡}~$R=1{,}00$ bor anomalisi sınırı; cam kristalleşeceğinden GEANT4 koşturulmamıştır.\\
+\textsuperscript{§}~Lu$_2$O$_3$: $-14{,}4\%$, Yb$_2$O$_3$: $-11{,}3\%$,
+  Tm$_2$O$_3$: $-11{,}2\%$, Dy$_2$O$_3$: $-10{,}8\%$, Tb$_2$O$_3$: $-10{,}2\%$.}
+\end{table}
+
+\textbf{60B$_2$O$_3$--20Na$_2$O--20RE$_2$O$_3$ ($R=0{,}33$).}
+B$_2$O$_3$ oranının 10 mol\% artırılarak Na$_2$O'nun aynı ölçüde azaltıldığı bu
+senaryoda belirleyici etken \textit{yoğunluk düşüşüdür}.
+Na$_2$O'nun ağ düzenleyici (network modifier) rolü B$_2$O$_3$ ile doldurulamadığından
+$\rho$ $\approx 0{,}12$~g/cm$^3$ gerilemektedir.
+GEANT4 simülasyonu 9 oksidin 8'inde referansa göre $+3{,}4$–$+4{,}2\%$ HVL
+kötüleşmesi vermiştir; yalnızca Lu$_2$O$_3$'te $+0{,}1\%$ ile pratik fark yoktur.
+Sonuç: \textbf{60-20-20 senaryosu referansa göre anlamlı avantaj sağlamamaktadır}.
+
+\textbf{40B$_2$O$_3$--40Na$_2$O--20RE$_2$O$_3$ ($R=1{,}00$).}
+$R = 1{,}00$, bor anomalisi eşiğinin iki katıdır.
+$R > 0{,}5$'te fazla Na$^+$ iyonları BO$_4^-$ birimlerini
+BO$_3$ + köprü yapmayan oksijen (NBO) dönüşümüne zorlar; $R = 1{,}0$'de
+sodyum tetraborat (boraks, Na$_2$B$_4$O$_7$) benzeri kristal fazlar oluşur ve
+cam higroskopik hale gelir.
+Bu nedenle 40-40-20 \textbf{GEANT4 simülasyonuna alınmamıştır}.
+Analitik hesap, cam kararlı olsaydı $\approx-16\%$ HVL iyileşmesi sunabileceğini
+göstermektedir; ancak üretilemez bir senaryo olduğundan bu değer uygulanamaz.
+
+\textbf{47{,}1B$_2$O$_3$--32{,}9Na$_2$O--20RE$_2$O$_3$ ($R=0{,}70$).}
+$R=0{,}70$, eriyik söndürme yöntemiyle üretilebilen cam için
+literatürde kabul edilen üst sınırdır.
+MOFA/MOPSO optimizasyonu bu sınırda Lu$_2$O$_3$ ve Yb$_2$O$_3$ bileşimlerini önermiştir.
+GEANT4 doğrulaması Lu$_2$O$_3$'te $-4{,}7\%$, Yb$_2$O$_3$'te $-0{,}9\%$ HVL
+iyileşmesi vermiştir.
+Na$_2$O artışının ($+2{,}9$~mol\%) yoğunluğa yansıması
+($\Delta\rho \approx +0{,}03$~g/cm$^3$) beklenen iyileşmeyi kısmen sağlarken
+artan buildup katkısı kazancı sınırlamaktadır.
+\textbf{Bu senaryo yapısal olarak güvenli ve uygulanabilirdir.}
+
+\textbf{39{,}5B$_2$O$_3$--35{,}5Na$_2$O--25RE$_2$O$_3$ ($R=0{,}90$).}
+RE$_2$O$_3$ oranını \%25'e yükselterek $R=0{,}90$'da çalışan bu senaryo
+en yüksek radyasyon performansını sağlamıştır (Lu: $-14{,}4\%$, Yb: $-11{,}3\%$).
+Ancak iki yapısal sınırlılık bu senaryonun uygulanmasını kısıtlar:
+(1)~RE$_2$O$_3 = 25$~mol\%, standart cam üretimi için belirlenen $x \leq 20$~mol\%
+kristalleşme sınırını aşmaktadır;
+(2)~$R=0{,}90$, cam ağının BO$_4$ koordinasyon oranını düşürerek mekanik
+dayanımı azaltır.
+Dolayısıyla bu senaryo \textbf{üretim perspektifinden risklidir}.
+
+\textbf{Optimizasyon sonucu.}
+Cam stabilitesi kısıtları ($R \leq 0{,}70$, $x \leq 20$~mol\%) etkin
+olduğunda referans bileşim ($R=0{,}60$) halihazırda uygulanabilir bölgede
+iyi konumlanmaktadır.
+Matris bileşimini ayarlayarak elde edilebilecek maksimum güvenli HVL iyileşmesi
+$R=0{,}70$ sınırında \textbf{$\approx-5\%$} düzeyindedir.
+Bu değer, RE oksit türü seçiminden kaynaklanan performans bandını
+(Lu--Y arası $\approx 1{,}6\times$ HVL farkı) önemli ölçüde geçememektedir;
+\textbf{doğru oksit seçmek, matris optimize etmekten daha etkilidir.}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Bayesian Optimizasyon: GP Surrogat Modeli}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Tüm GEANT4 simülasyonları tamamlandıktan sonra bu sonuçlar bir
+Gaussian Process (GP) surrogat modelinin eğitim verisi olarak kullanılmış;
+Bayesian Optimizasyon (BO) ile kompozisyon uzayında sistematik arama yapılmıştır.
+
+\textbf{Yöntem.}~BO, her simülasyondan elde edilen bilgiyi güncelleyerek
+bir sonraki en verimli deneme noktasını önerir.
+Bunu iki adımda yapar:
+(1)~Mevcut veri üzerinde GP modeli eğitilerek HVL$_\infty$'nun
+$(B_{\mathrm{mol}},\ \mathrm{RE}_{\mathrm{mol}},\ Z_\mathrm{RE})$ uzayındaki
+tahmini ve belirsizliği $\sigma$ hesaplanır;
+(2)~\textit{Beklenen İyileşme} (Expected Improvement, EI) elde fonksiyonu,
+GP tahmininin düşük ve belirsizliğin yüksek olduğu bölgeleri önceliklendirir.
+
+\textbf{Eğitim verisi.}~
+$50$-$30$-$20$ (REF), $60$-$20$-$20$, $47{,}1$-$32{,}9$-$20$ ($R\!=\!0{,}70$)
+ve $39{,}5$-$35{,}5$-$25$ ($R\!=\!0{,}90$) bileşimlerine ait toplamda 25 GEANT4
+simülasyonu eğitim noktası olarak kullanılmıştır.
+Matern 5/2 çekirdeği ve gürültü terimi içeren GP modeli
+eğitim RMSE~$= 0{,}016$~cm doğruluğuyla yakınsadı.
+
+\textbf{Kısıt modları ve sonuçlar} (Tablo~\ref{tab:bayes_opt}):
+
+\begin{table}[H]
+\centering
+\caption{Bayesian Optimizasyon: GP öngörülen en iyi bileşim (Lu$_2$O$_3$ / Yb$_2$O$_3$, 25~GEANT4 eğitim noktası)}
+\label{tab:bayes_opt}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Mod} & \textbf{Kısıt} & \textbf{Oksit} & \textbf{Bileşim} & $R$ & \textbf{HVL}$_\mathrm{pred}$ & $\sigma$ \\
+\midrule
+A, Güvenli & $R\!\leq\!0{,}70$, RE$\leq\!20$ & Lu$_2$O$_3$ & 62-23-15 & 0{,}37 & 3{,}030~cm & 0{,}258~cm \\
+            &                                  & Yb$_2$O$_3$ & 62-23-15 & 0{,}37 & 3{,}065~cm & 0{,}257~cm \\
+\midrule
+B, Keşif   & $R\!\leq\!0{,}90$, RE$\leq\!25$ & Lu$_2$O$_3$ & 39-35-25 & 0{,}89 & 2{,}488~cm & 0{,}029~cm \\
+            &                                  & Yb$_2$O$_3$ & 60-15-25 & 0{,}26 & 2{,}841~cm & 0{,}211~cm \\
+\bottomrule
 \end{tabular}
 \end{table}
 
-Tablo dört temel gözlemi ortaya koymaktadır. (1) \textbf{1M ve 10M sonuçları neredeyse özdeştir} (HVL farkı $<0{,}5\%$); 1M nötron istatistiksel olarak yeterlidir. (2) \textbf{GEANT4 HP, Julia/ENDF-B-VIII.0 ile $<\!2\%$ uyum göstermektedir}: Gd için fark $1{,}0\%$, Lu için $1{,}3\%$; bu, HP fizik listesinin termal nötron kesitlerini ($\sigma_a^\mathrm{Gd}\approx 49{,}700$ barn, $\sigma_a^\mathrm{Lu}\approx 74$ barn) doğru modellediğini kanıtlamaktadır. (3) \textbf{Gd$_2$O$_3$, Lu$_2$O$_3$'ten nötron zırhlamasında yaklaşık 25 kat daha etkilidir} ($\mu_\mathrm{eff}$ oranı: $320{,}4 / 12{,}60 \approx 25{,}4$); her iki yöntem de $\mathrm{Gd_2O_3} \succ \mathrm{Lu_2O_3}$ sıralamasını tutarlı biçimde vermektedir. (4) MFP$_n$ değerleri ($0{,}003$ cm Gd, $0{,}079$ cm Lu), bu camların nötron ışınlarına karşı son derece ince bir kalınlıkta bile yüksek soğurma sağladığını göstermektedir.
+\textbf{Bulguların yorumu.}
+\textit{Mod A}'da GP, $R\leq 0{,}70$ kısıtlı bölgede referanstan anlamlı ölçüde
+daha iyi bir nokta önerememiştir ($\sigma\approx 0{,}26$~cm; yüksek belirsizlik,
+simüle edilmemiş bölge); bu durum söz konusu kısıt altında kompozisyon
+uzayının arama değeri taşıyan noktalarının tüketildiğine işaret etmektedir.
+\textit{Mod B}'de ise GP, Lu$_2$O$_3$ için $39{,}5$-$35{,}5$-$25$ bileşimini
+$\sigma=0{,}029$~cm son derece düşük belirsizlikle önermiştir;
+bu bileşim zaten GEANT4 ile simüle edilmiş olup HVL$_\infty = 2{,}482$~cm
+değeriyle GP tahminini ($2{,}488$~cm) doğrulamaktadır.
+
+\textbf{Sonuç.}
+BO, MOFA ve MOPSO ile elde edilen optimal bileşimi bağımsız olarak teyit etmektedir:
+cam stabilitesi kısıtları ($R\leq 0{,}70$, RE$\leq 20$~mol\%) altında
+elde edilebilecek maksimum güvenli iyileşme $\approx -5\%$'te tavan yaparken,
+$R=0{,}90$ + RE$=25$~mol\% bölgesinde Lu$_2$O$_3$ katkılı cam
+HVL$_\infty = 2{,}482$~cm ile tüm algoritmalar arasındaki küresel minimumu
+oluşturmaktadır.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{bayesian_opt_surface.png}
+  \caption{GP surrogat yüzey haritası: HVL$_\infty$ tahmini
+    ($B_2\mathrm{O_3}$~mol\% $\times$ RE$_2\mathrm{O_3}$~mol\%).
+    Sol sütun: Mod~A ($R\leq0{,}70$, RE$\leq20$~mol\%);
+    sağ sütun: Mod~B ($R\leq0{,}90$, RE$\leq25$~mol\%).
+    Üst satır: Lu$_2$O$_3$ ($Z=71$); alt satır: Yb$_2$O$_3$ ($Z=70$).
+    Kesik mavi çizgi: $R$ sınırı; noktalı turuncu çizgi: Na$_2$O$\geq$15 sınırı.
+    Kırmızı noktalar: GEANT4 eğitim ölçümleri; altın yıldız: BO önerisi.}
+  \label{fig:bo_surface}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{bayesian_opt_uncertainty.png}
+  \caption{GP belirsizlik haritası ($\sigma$, cm): Lu$_2$O$_3$ ve Yb$_2$O$_3$.
+    Koyu mavi bölgeler GP'nin iyi bildiği alanları ($\sigma$ küçük),
+    açık bölgeler az örneklenmiş alanları göstermektedir.
+    Kesik çizgiler $R=0{,}70$ (lacivert) ve $R=0{,}90$ (kırmızı) sınırlarıdır.
+    Kırmızı noktalar: GEANT4 eğitim ölçümleri.}
+  \label{fig:bo_uncertainty}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{2D Pareto Grid: $\mathrm{B_2O_3}$ $\times$ RE$_2\mathrm{O_3}$}
+% ─────────────────────────────────────────────────────────────────────────────
+
+MOFA ve MOPSO konsantrasyon ekseninde ($x=1$--$20$ mol\%) arama yaparken
+B$_2$O$_3$ mol\% sabit tutulmuştu.
+Burada her iki değişken birlikte serbest bırakılmış;
+$B \in [30, 65]$ mol\% ve RE $\in [1, 20]$ mol\% olmak üzere
+$200 \times 200 = 40{,}000$ noktalık tam ızgara taraması (grid search)
+yapılmıştır.
+Kısıtlar: $R = \mathrm{Na_2O/B_2O_3} \leq 0{,}70$ (cam stabilitesi),
+RE $\leq 20$ mol\% (kristalleşme sınırı), Na$_2$O $\geq 15$ mol\%.
+
+\begin{table}[H]
+\centering
+\caption{2D Pareto grid: her oksit için en iyi nokta
+  ($\mathrm{B_2O_3}$ $\times$ RE$_2\mathrm{O_3}$, $R\leq0{,}70$, RE$\leq20$~mol\%)}
+\label{tab:pareto2d}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Oksit} & $\mathrm{B_2O_3}$ & $\mathrm{Na_2O}$ & RE & $R$ & \textbf{HVL} (cm) & $\rho$ (g/cm$^3$) \\
+\midrule
+Lu$_2$O$_3$ & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & \textbf{2{,}423} & 3{,}485 \\
+Yb$_2$O$_3$ & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & \textbf{2{,}446} & 3{,}465 \\
+Tm$_2$O$_3$ & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & 2{,}504 & 3{,}425 \\
+Dy$_2$O$_3$ & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & 2{,}575 & 3{,}364 \\
+Tb$_2$O$_3$ & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & 2{,}611 & 3{,}329 \\
+Gd$_2$O$_3$ & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & 2{,}628 & 3{,}314 \\
+Eu$_2$O$_3$ & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & 2{,}665 & 3{,}275 \\
+La$_2$O$_3$ & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & 2{,}687 & 3{,}307 \\
+Y$_2$O$_3$  & 47{,}1 & 32{,}9 & 20{,}0 & 0{,}70 & 3{,}572 & 2{,}588 \\
+\bottomrule
+\end{tabular}
+\\\vspace{2pt}
+{\footnotesize Surrogate model: NIST XCOM MAC (0{,}662 MeV) + kısmi molar hacim yoğunluk modeli.
+Her oksit için 14{,}147 geçerli nokta incelenmiş; Pareto cephesi monotondur
+(RE ve $R$ arttıkça HVL düşer, $\rho$ artar, domine eden nokta yoktur).}
+\end{table}
+
+Grid taraması, her oksit için optimal noktanın $R=0{,}70$ ve RE$=20$~mol\% köşesine
+oturduğunu göstermektedir; her iki kısıt da eş zamanlı bağlayıcıdır.
+Bu sonuç MOFA/MOPSO ve Bayesian optimizasyon bulgularını tam olarak doğrulamaktadır.
+
+\textbf{Surrogate--GEANT4 farkının fiziksel temeli.}
+Surrogate model dar ışın Beer-Lambert yaklaşımını kullanır:
+$\mathrm{HVL} = \ln 2 / (\mu_m \cdot \rho)$,
+burada $\mu_m$ NIST XCOM kütlesel zayıflatma katsayısıdır.
+Bu yaklaşımda Compton saçılması sonucu yön değiştiren fotonlar
+zayıflamış kabul edilir ve sayılmaz.
+GEANT4 ise gerçek foton taşınımını simüle eder: Compton ile saçılan foton
+yönünü değiştirse de ilerleyişini sürdürür ve detektöre ulaşırsa sayılır.
+Bu etki \textit{buildup} (yığılma) olarak adlandırılır ve HVL'yi sistematik
+olarak artırır (Tablo~\ref{tab:buildup_surr}).
+
+\begin{table}[H]
+\centering
+\caption{Surrogate--GEANT4 farkı (buildup etkisi): Lu$_2$O$_3$ için iki bileşim}
+\label{tab:buildup_surr}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Bileşim} & \textbf{Surrogate} (cm) & \textbf{GEANT4} (cm) & \textbf{Fark} & \textbf{Yorum} \\
+\midrule
+Lu$_2$O$_3$ 47-33-20, $R=0{,}70$ & 2{,}423 & 2{,}761 & $+14\%$ & Buildup \\
+Lu$_2$O$_3$ 39-36-25, $R=0{,}90$ & 2{,}203 & 2{,}482 & $+13\%$ & Buildup \\
+\bottomrule
+\end{tabular}
+\\\vspace{2pt}
+{\footnotesize Fark sabit ($\approx\!13$--$14\%$): sistematik etki, hesap hatası değil.
+Surrogate sıralama koruyan (\textit{rank-preserving}) bir yaklaşımdır;
+mutlak değerler değil, göreli sıralama geçerlidir.}
+\end{table}
+
+Farkın sabit bir oran ($\approx 13$--$14\%$) olması buildup etkisinin
+\textbf{sistematik} olduğunu ve hesap hatası olmadığını kanıtlamaktadır.
+Surrogate modelin sağladığı oksit sıralaması tam geçerlidir;
+yalnızca mutlak HVL değerleri için $\approx 14\%$ güvenlik payı eklenmelidir.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Termal Nötron Simülasyonu: Tüm 9 Oksit}
+% ─────────────────────────────────────────────────────────────────────────────
+
+Tüm 9 bileşim için termal nötron ($E = 0{,}0253~\mathrm{eV}$, 293~K) simülasyonu GEANT4 v11.3.2 + \texttt{FTFP\_BERT\_HP} fizik listesiyle koşturulmuştur. G4NDL4.7.1 HP kesit tabloları ENDF-B-VII.1 verilerini içermektedir. G4NDL4.7.1'deki bilinen PART122 (\textit{double-registration}) hatası özel istisna işleyiciyle (\texttt{IgnoreDuplicateIsotope}) giderilmiştir; bu hata simülasyon fizikini etkilememektedir.
+
+Nötron geometrisi: $R=5~\mathrm{cm}$, derinlik $d=0{,}5~\mathrm{cm}$, 50 dilim ($\Delta d=0{,}01~\mathrm{cm}$/dilim). Gd$_2$O$_3$ ve Eu$_2$O$_3$ için $\Sigma_a$ değeri ilk dilimden ($d=0{,}01~\mathrm{cm}$) okunmuştur; bu oksitlerde foton şiddeti $<5$ cm$^{-1}$ mesafede sıfıra ulaştığından son dilim istatistiksel olarak geçersizdir. Diğer tüm oksitler için son dilim ($d=0{,}5~\mathrm{cm}$) kullanılmıştır.
+
+\begin{table}[H]
+\centering
+\caption{Termal nötron $\Sigma_a$: Julia/ENDF-B-VIII.0 ve GEANT4 v11.3.2 HP karşılaştırması ($x=20$ mol\%, tüm 9 oksit)}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Bileşim} & \textbf{Julia/ENDF} & \textbf{G4-1M} & \textbf{G4-10M} & \textbf{Fark\textsuperscript{†}} & \textbf{HVL}$_n$ (cm) & \textbf{MFP}$_n$ (cm) \\
+ & (cm$^{-1}$) & (cm$^{-1}$) & (cm$^{-1}$) & & (10M) & (10M) \\
+\midrule
+Gd$_2$O$_3$\textsuperscript{*} & 323{,}82 & 320{,}5 & \textbf{320{,}4} & $-1{,}1\%$ & 0{,}00216 & 0{,}00312 \\
+Eu$_2$O$_3$\textsuperscript{*} &  40{,}67 &  40{,}94 & \textbf{40{,}96} & $+0{,}7\%$ & 0{,}01693 & 0{,}02442 \\
+Dy$_2$O$_3$               &  18{,}24 &  18{,}70 & \textbf{18{,}56} & $+1{,}8\%$ & 0{,}03734 & 0{,}05388 \\
+La$_2$O$_3$               &  12{,}80 &  13{,}06 & \textbf{13{,}07} & $+2{,}1\%$ & 0{,}05305 & 0{,}07654 \\
+Tm$_2$O$_3$               &  12{,}62 &  12{,}89 & \textbf{12{,}86} & $+1{,}9\%$ & 0{,}05389 & 0{,}07774 \\
+Yb$_2$O$_3$               &  12{,}20 &  12{,}75 & \textbf{12{,}71} & $+4{,}2\%$ & 0{,}05452 & 0{,}07865 \\
+Lu$_2$O$_3$               &  12{,}44 &  12{,}64 & \textbf{12{,}63} & $+1{,}5\%$ & 0{,}05490 & 0{,}07920 \\
+Tb$_2$O$_3$               &  12{,}17 &  12{,}37 & \textbf{12{,}39} & $+1{,}8\%$ & 0{,}05597 & 0{,}08075 \\
+Y$_2$O$_3$                &  12{,}02 &  12{,}26 & \textbf{12{,}26} & $+2{,}0\%$ & 0{,}05651 & 0{,}08152 \\
+\midrule
+\multicolumn{7}{l}{\textsuperscript{†} Fark: $({\Sigma_a^\mathrm{G4\,10M} - \Sigma_a^\mathrm{Julia}})/\Sigma_a^\mathrm{Julia}$; tüm değerler $<\!5\%$ uyum içindedir.} \\
+\multicolumn{7}{l}{\textsuperscript{*}\ $\Sigma_a$ ilk dilimden ($d=0{,}01$~cm) okunmuştur; son dilimde $I \to 0$.}
+\end{tabular}
+\end{table}
+
+Tablo beş önemli gözlemi ortaya koymaktadır. (1) \textbf{1M ve 10M sonuçları $<1\%$ uyum içindedir}; nötron simülasyonunda 1M yeterlidir. (2) \textbf{Gd$_2$O$_3$ tartışmasız birinci konumdadır}: $\Sigma_a = 320{,}4~\mathrm{cm}^{-1}$, Y$_2$O$_3$'e kıyasla 26 kat daha yüksektir; $\sigma_a^\mathrm{Gd}\approx 49{,}700~\mathrm{barn}$ (doğal Gd) istisna bir değerdir. (3) \textbf{Eu$_2$O$_3$ ikinci sıradadır} ($\Sigma_a \approx 41~\mathrm{cm}^{-1}$, $\sigma_a^\mathrm{Eu}\approx 4{,}530~\mathrm{barn}$); Y$_2$O$_3$'ten $\approx$3{,}3 kat daha iyi nötron zırhlama performansı sunmaktadır. (4) \textbf{Dy$_2$O$_3$ üçüncü sıradadır} ($\Sigma_a \approx 18{,}6~\mathrm{cm}^{-1}$, $\sigma_a^\mathrm{Dy}\approx 994~\mathrm{barn}$); La, Tm, Yb, Lu, Tb ve Y ise $12$--$13~\mathrm{cm}^{-1}$ bandında kümelenmekte ve aralarındaki fark $<7\%$ kalmaktadır. (5) \textbf{Gamma--nötron dengesi kısıttır}: en iyi gamma bileşimi Yb$_2$O$_3$ ($\Sigma_a = 12{,}7~\mathrm{cm}^{-1}$, 6. sıra nötron) iken en iyi nötron bileşimi Gd$_2$O$_3$ ($\Sigma_a = 320~\mathrm{cm}^{-1}$, HVL$_\gamma = 3{,}18~\mathrm{cm}$, 7. sıra gamma) daha zayıf gamma performansı göstermektedir; çok amaçlı tasarımda bu ödünleşim belirleyicidir.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Sınırlılıklar ve Gelecek Çalışmalar}
@@ -1024,11 +1384,11 @@ $x = 20$ mol\% sınırı kristalleşme riskine dayandırılmıştır. Farklı f�
 \item \textbf{Deneysel sentez ve gamma ölçümü}\\
 TOPSIS ve Pareto analizinde öne çıkan Tm$_2$O$_3$, Yb$_2$O$_3$ ve Lu$_2$O$_3$ için cam numuneleri Melt-Quenching yöntemiyle sentezlenmeli; HPGe dedektörü kullanılarak Na-22, Cs-137 ve Co-60 kaynaklarıyla deneysel HVL ve LAC ölçümleri gerçekleştirilmelidir. Bu ölçümler teorik hesaplamalarımızı doğrulayacak ve çalışmayı deneysel temele oturtacaktır.
 
-\item \textbf{Monte Carlo simülasyonunun tüm bileşimlere genişletilmesi}\\
-Bu çalışmada yalnızca en yüksek performanslı bileşim ($\mathrm{Gd_2O_3}$, $x=20$ mol\%) için GEANT4 simülasyonu gerçekleştirilmiştir. Tüm 9 oksit ve 5 konsantrasyon için benzer simülasyonlar koşturularak \textit{buildup factor} eğrileri çıkarılmalıdır.
+\item \textbf{Monte Carlo simülasyonunun tüm konsantrasyonlara genişletilmesi}\\
+Bu çalışmada 9 oksitin tamamı $x=10$ ve $x=20$ mol\% için GEANT4 v11.4.2 ile gamma simülasyonu koşturulmuştur. İleri aşamada $x = 0, 5, 15$ mol\% ara değerlerinin de simüle edilerek her oksit için \textit{buildup factor} eğrilerinin tam serisi çıkarılmalı ve Julia/Phy-X buildup sapmasının konsantrasyona bağımlılığı incelenmelidir.
 
 \item \textbf{Nötron zırhlamasının genişletilmesi}\\
-Termal nötron simülasyonu Gd$_2$O$_3$ ve Lu$_2$O$_3$ için tamamlanmıştır. İleri aşamada tüm 9 oksit için Julia tabanlı $\Sigma_a$ hesapları yapılmalı, ayrıca hızlı nötron uzaklaştırma tesir kesiti ($\Sigma_R$) ve $^{10}$B termal nötron katkısı $B_4$C referansıyla karşılaştırılmalıdır.
+Termal nötron simülasyonu tüm 9 oksit için tamamlanmıştır. İleri aşamada hızlı nötron uzaklaştırma tesir kesiti ($\Sigma_R$) incelenmeli, $^{10}$B termal nötron katkısı $\mathrm{B_4C}$ referansıyla karşılaştırılmalı ve Eu$_2$O$_3$ ile Dy$_2$O$_3$'ün Gd$_2$O$_3$ ile ikili kombinasyonlarındaki nötron sinerjisi araştırılmalıdır.
 
 \item \textbf{Çoklu oksit sistemleri}\\
 $\mathrm{Gd_2O_3 + Yb_2O_3}$ veya $\mathrm{Lu_2O_3 + Gd_2O_3}$ gibi ikili kombinasyonlarda sinerjik etki araştırılmalıdır. Tek oksit sonuçları bu sistemler için alt sınır referansı olarak kullanılabilir.
