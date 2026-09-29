@@ -15,8 +15,10 @@ sonuclar/
 literature/raw/
 data/raw/
 *.xlsx
-*.png
 *.jpg
+# results/ altındaki PNG'ler app için gerekli, git'te tutuluyor
+pdfs/*.png
+literature/*.png
 
 # Gizli
 .env
