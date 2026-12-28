@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# HEA FeNiCoCrCu — Hedef Sıcaklıkta Denge
+# Kullanım: lammps -in in.build_T -v TEMP 500
+# Çıktı: equilibrated/hea_${TEMP}K.data
+# ─────────────────────────────────────────────────────────────────────────────
+
+variable      TEMP index 500
+
+units         metal
+atom_style    atomic
+boundary      p p p
+
+read_data     equilibrated/hea_300K.data
+
+mass          1 55.845
+mass          2 58.693
+mass          3 58.933
+mass          4 51.996
+mass          5 63.546
+
+pair_style    hybrid/overlay eam/alloy zbl 0.5 2.0
+pair_coeff    * * eam/alloy potentials/FeNiCrCoCu.eam.alloy Fe Ni Co Cr Cu
+pair_coeff    1 1 zbl 26 26
+pair_coeff    1 2 zbl 26 28
+pair_coeff    1 3 zbl 26 27
+pair_coeff    1 4 zbl 26 24
+pair_coeff    1 5 zbl 26 29
+pair_coeff    2 2 zbl 28 28
+pair_coeff    2 3 zbl 28 27
+pair_coeff    2 4 zbl 28 24
+pair_coeff    2 5 zbl 28 29
+pair_coeff    3 3 zbl 27 27
+pair_coeff    3 4 zbl 27 24
+pair_coeff    3 5 zbl 27 29
+pair_coeff    4 4 zbl 24 24
+pair_coeff    4 5 zbl 24 29
+pair_coeff    5 5 zbl 29 29
+
+neighbor      2.0 bin
+neigh_modify  every 1 delay 0 check yes
+
+# 300 K → TEMP K ısınma (5 ps)
+print ">>> 300 K den ${TEMP} K isitiliyor..."
+reset_timestep 0
+timestep      0.001
+velocity      all create 300 54321 mom yes rot yes
+fix           heat all nvt temp 300 ${TEMP} 0.1
+thermo        1000
+thermo_style  custom step temp pe ke etotal
+run           5000
+unfix         heat
+
+# TEMP K'de denge (20 ps)
+print ">>> ${TEMP} K denge (20 ps)..."
+fix           eq all nvt temp ${TEMP} ${TEMP} 0.1
+run           20000
+unfix         eq
+
+write_data    equilibrated/hea_${TEMP}K.data
+print ">>> equilibrated/hea_${TEMP}K.data yazildi."

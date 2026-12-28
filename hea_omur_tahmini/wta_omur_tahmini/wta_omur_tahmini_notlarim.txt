@@ -1,0 +1,19 @@
+ Zincir aynı: GEANT4 → LAMMPS → KMC → Ömür tahmini
+  
+  ---
+  1. GEANT4 tarafı
+  Nötron kaynağı ve malzeme bileşimi değişecek, geri kalan mantık aynı. Ozan hoca ortamı söylediğinde kaynak spektrumunu değiştiririz, malzeme yoğunluğunu ve bileşimini güncelleriz, PKA dağılımını yeniden
+  çıkarırız. Bu kısım görece kolay.
+  
+  2. LAMMPS tarafı — en kritik fark
+  FeNiCoCrCu FCC kafesteydi. W-Ta-Re-Cr ise BCC kafes. Kutu kurulumu, denge simülasyonu, Wigner-Seitz analizi hepsini BCC için yeniden yazmak gerekiyor.
+
+  Daha büyük sorun şu: EAM+ZBL potansiyeli bulmak lazım. FeNiCoCrCu için literatürde hazır potansiyel vardı, oradan aldık. W-Ta-Re-Cr için beş altı element arasındaki çapraz etkileşimleri kapsayan bir potansiyel
+  bulmak ya da birleştirmek gerekiyor — bu çalışmanın en zorlu kısmı olacak.
+
+  3. PKA enerjisi
+  W ve Ta çok ağır atomlar. Aynı nötron enerjisinde hafif atomlara kıyasla daha düşük PKA enerjisi alırlar ama zaten yoğunluk yüksek olduğu için kaskad bölgesi daha sıkışık olur. Kutu boyutunu buna göre ayarlamak
+  gerekecek.
+
+  ---
+  Yani Ozan hoca cevap vermeden önce şu iki şeyi araştırabiliriz: W-Ta-Re-Cr için hazır EAM potansiyeli var mı, ve BCC kutu kurulumu için mevcut scriptleri nasıl uyarlayabiliriz.

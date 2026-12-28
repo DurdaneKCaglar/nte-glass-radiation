@@ -1,0 +1,91 @@
+# Sıcaklık bağımlı kaskad — in.cascade_T
+# Değişkenler: INFILE OUTFILE RUN_ID PKA_ID VX VY VZ TEMP
+
+variable      INFILE    index "equilibrated/hea_300K.data"
+variable      OUTFILE   index "cascade_data_T/run_latest.data"
+variable      RUN_ID    index 0
+variable      PKA_ID    index 6750
+variable      VX        index 339.5
+variable      VY        index 339.5
+variable      VZ        index 195.9
+variable      TEMP      index 300
+
+units         metal
+atom_style    atomic
+boundary      p p p
+
+read_data     ${INFILE}
+
+mass          1 55.845
+mass          2 58.693
+mass          3 58.933
+mass          4 51.996
+mass          5 63.546
+
+pair_style    hybrid/overlay eam/alloy zbl 0.5 2.0
+pair_coeff    * * eam/alloy potentials/FeNiCrCoCu.eam.alloy Fe Ni Co Cr Cu
+pair_coeff    1 1 zbl 26 26
+pair_coeff    1 2 zbl 26 28
+pair_coeff    1 3 zbl 26 27
+pair_coeff    1 4 zbl 26 24
+pair_coeff    1 5 zbl 26 29
+pair_coeff    2 2 zbl 28 28
+pair_coeff    2 3 zbl 28 27
+pair_coeff    2 4 zbl 28 24
+pair_coeff    2 5 zbl 28 29
+pair_coeff    3 3 zbl 27 27
+pair_coeff    3 4 zbl 27 24
+pair_coeff    3 5 zbl 27 29
+pair_coeff    4 4 zbl 24 24
+pair_coeff    4 5 zbl 24 29
+pair_coeff    5 5 zbl 29 29
+
+neighbor      2.0 bin
+neigh_modify  every 1 delay 0 check yes
+
+# Tohumlar — 32-bit sınırı aşmamak için küçük tutulur
+variable      SEED1 equal 10000+${RUN_ID}
+variable      SEED2 equal 20000+${RUN_ID}
+
+# NVT ön denge — hedef sıcaklıkta
+reset_timestep 0
+timestep      0.001
+velocity      all create ${TEMP} ${SEED1} mom yes rot yes
+fix           pre all nvt temp ${TEMP} ${TEMP} 0.1
+thermo        200
+thermo_style  custom step temp pe ke etotal
+run           500
+unfix         pre
+
+# PKA uygula
+group         pka_atom id ${PKA_ID}
+velocity      all create ${TEMP} ${SEED2} mom yes rot yes
+velocity      pka_atom set ${VX} ${VY} ${VZ} sum yes
+
+# NVE kaskad
+reset_timestep 0
+fix           cas all nve
+fix           dt  all dt/reset 1 1.0e-6 1.0e-3 0.02 units lattice
+fix           mom all momentum 10 linear 1 1 1
+dump          d_cas all custom 50 cascade_data_T/dump_${RUN_ID}.lammpstrj &
+              id type x y z vx vy vz
+dump_modify   d_cas sort id
+thermo        500
+thermo_style  custom step dt temp pe ke etotal
+run           10000
+undump        d_cas
+unfix         cas
+unfix         dt
+unfix         mom
+
+# NVT son denge — hedef sıcaklıkta
+timestep      0.0001
+fix           post all nvt temp ${TEMP} ${TEMP} 0.1
+fix           mom2 all momentum 100 linear 1 1 1
+thermo        20000
+run           200000
+unfix         post
+unfix         mom2
+
+write_data    ${OUTFILE}
+print ">>> T=${TEMP}K Run ${RUN_ID} tamamlandi → ${OUTFILE}"
