@@ -10,20 +10,27 @@
 #include "RunAction.hh"
 #include "SteppingAction.hh"
 
-// Am/Be nötron kaynağı simülasyonu
+// W-Ta-Re-Cr HEA nötron zırhlama + PKA dağılımı
 // Kullanım:
-//   ./omur_notron                          → Qt görselleştirme (200 nötron)
-//   ./omur_notron <nevents> [E_keV] [t_cm] → batch koşum
-// Varsayılan: 4500 keV (4.5 MeV Am/Be ortalama enerjisi), 2 cm slab
+//   ./omur_notron                                    → Qt görselleştirme
+//   ./omur_notron <nevents> [E_keV] [t_cm] [comp]   → batch
+// comp: 0=1-1, 1=1-2, 2=1-3, 3=1-4, 4=1-5, 5=1-6, 6=1-7
+// Varsayılan: 4500 keV (Am/Be), 2 cm slab, bileşim 1-1
 
 int main(int argc, char** argv) {
 
-    double energyKeV   = 4500.0;   // Am/Be ortalama nötron enerjisi
+    double energyKeV   = 4500.0;
     double thicknessCm = 2.0;
+    int    compIdx     = 0;
+
+    // Batch argümanlarını başta oku — run manager doğru compIdx ile kurulsun
+    if (argc >= 3) energyKeV    = std::atof(argv[2]);
+    if (argc >= 4) thicknessCm  = std::atof(argv[3]);
+    if (argc >= 5) compIdx      = std::atoi(argv[4]);
 
     auto* rm = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Serial);
-    rm->SetUserInitialization(new DetectorConstruction(thicknessCm));
-    rm->SetUserInitialization(new FTFP_BERT_HP());   // HP: yüksek hassasiyetli nötron
+    rm->SetUserInitialization(new DetectorConstruction(thicknessCm, compIdx));
+    rm->SetUserInitialization(new FTFP_BERT_HP());
     rm->SetUserAction(new PrimaryGeneratorAction(energyKeV));
     rm->SetUserAction(new RunAction());
     rm->SetUserAction(new SteppingAction());
@@ -56,8 +63,6 @@ int main(int argc, char** argv) {
         delete visManager;
     } else {
         int nEvents = std::atoi(argv[1]);
-        if (argc >= 3) energyKeV    = std::atof(argv[2]);
-        if (argc >= 4) thicknessCm  = std::atof(argv[3]);
         UI->ApplyCommand("/run/beamOn " + std::to_string(nEvents));
     }
 
